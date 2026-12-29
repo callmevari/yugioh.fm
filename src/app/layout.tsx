@@ -85,6 +85,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Overlays />
           <KeyboardLayer />
         </LocaleBoundary>
+        {/* Cloudflare Web Analytics: visit counts without cookies. Only on the published site. */}
+        {process.env.NODE_ENV === "production" && (
+          <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "024af594f8e44baba38f9e6e4bc36929"}' />
+        )}
       </body>
     </html>
   );
