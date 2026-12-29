@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { CARDS, getCard, isMonster, pad3, rankByQuery, searchCards, sortCards } from "@/lib/cards";
 import { equipsForMonster, monstersForEquip, partnersOf, recipesFor } from "@/lib/fusions";
 import { tr, useLocale } from "@/i18n";
@@ -16,14 +16,6 @@ import { cardStars } from "@/lib/rules";
 import type { BoardZone } from "@/lib/types";
 import { Button, Segmented, ZoneChip } from "./ui";
 
-function useEscape(onClose: () => void) {
-  useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", h);
-    return () => window.removeEventListener("keydown", h);
-  }, [onClose]);
-}
-
 const MONSTERS = CARDS.filter(isMonster);
 const SUPPORT_CARDS = CARDS.filter((c) => !isMonster(c));
 
@@ -37,7 +29,6 @@ function Picker() {
   const [active, setActive] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  useEscape(close);
 
   const list = useMemo(
     () => rankByQuery(sortCards(searchCards(query, req.monstersOnly ? MONSTERS : req.supportOnly ? SUPPORT_CARDS : CARDS), sort, sort === "name" ? "asc" : "desc"), query),
@@ -150,23 +141,28 @@ function Mini({ id, badge }: { id: number; badge?: React.ReactNode }) {
   );
 }
 
-type Tab = "recipes" | "partners" | "equips";
-
 function Detail({ id }: { id: number }) {
   const card = getCard(id);
-  const close = useUi((s) => s.openDetail);
+  const close = useUi((s) => s.closeDetail);
+  const back = useUi((s) => s.backDetail);
+  const previousId = useUi((s) => s.detailHistory.at(-1)?.id);
+  const updateView = useUi((s) => s.updateDetailView);
   const notify = useUi((s) => s.notify);
   const add = useBoard((s) => s.add);
   const setBoard = useBoard((s) => s.set);
   const hand = useBoard((s) => s.hand);
   const field = useBoard((s) => s.field);
-  const [tab, setTab] = useState<Tab>("recipes");
-  const [limit, setLimit] = useState(40);
-  const [showIncompatible, setShowIncompatible] = useState(false);
+  const tab = useUi((s) => s.detail?.tab ?? "recipes");
+  const limit = useUi((s) => s.detail?.limit ?? 40);
+  const showIncompatible = useUi((s) => s.detail?.showIncompatible ?? false);
   const enemy = useBoard((s) => s.enemy);
-  useEscape(() => close(null));
   const sheet = useRef<HTMLElement>(null);
-  useEffect(() => { sheet.current?.focus(); }, []);
+  const content = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const view = useUi.getState().detail;
+    if (content.current && view?.id === id) content.current.scrollTop = view.scrollTop;
+    sheet.current?.focus({ preventScroll: true });
+  }, [id]);
 
   const owned = useMemo(() => {
     const m = new Map<number, BoardZone>();
@@ -207,17 +203,24 @@ function Detail({ id }: { id: number }) {
     : [[tr("detail.facts.type"), card.type]];
   facts.push([tr("detail.facts.password"), card.pw ?? "—"], [tr("detail.facts.cost"), card.cost >= 999999 ? tr("detail.facts.notBuyable") : card.cost ? card.cost.toLocaleString(useLocale.getState().locale) : "—"]);
 
-  const counts: Record<Tab, number> = { recipes: recipes.length, partners: partners.length, equips: equips.length };
+  const counts = { recipes: recipes.length, partners: partners.length, equips: equips.length };
+  const backLabel = previousId === undefined ? null : tr("detail.backTo", { name: getCard(previousId).name });
 
   return (
     <div className="fixed inset-0 z-40 flex justify-end">
-      <div className="absolute inset-0 animate-fade bg-black/50 backdrop-blur-[2px]" onClick={() => close(null)} />
+      <div className="absolute inset-0 animate-fade bg-black/50 backdrop-blur-[2px]" onClick={close} />
       <aside ref={sheet} tabIndex={-1} role="dialog" aria-modal aria-label={card.name} className="relative flex outline-none h-full w-full max-w-md animate-sheet flex-col border-l border-line-strong bg-panel shadow-2xl shadow-black/60">
-        <div className="flex items-center justify-between border-b border-line px-5 py-3">
-          <span className="font-mono text-xs text-muted">{"#" + pad3(card.id)}</span>
-          <Button onClick={() => close(null)} title={tr("detail.closeTitle")}>{tr("detail.close")}</Button>
+        <div className="flex items-center gap-2 border-b border-line px-5 py-3">
+          {backLabel && (
+            <Button variant="outline" className="min-w-0" onClick={back} title={backLabel}>
+              <span aria-hidden>←</span><span className="truncate">{backLabel}</span>
+            </Button>
+          )}
+          <span className="shrink-0 font-mono text-xs text-muted">{"#" + pad3(card.id)}</span>
+          <Button className="ml-auto shrink-0" onClick={close} title={tr("detail.closeTitle")}>{tr("detail.close")}</Button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto">
+        {/* Save the scroll position before a related-card link can replace this detail. */}
+        <div ref={content} onClickCapture={(e) => updateView(id, { scrollTop: e.currentTarget.scrollTop })} className="min-h-0 flex-1 overflow-y-auto">
           <div className="flex gap-4 p-5">
             <div className="w-36 shrink-0"><CardFace card={card} /></div>
             <div className="min-w-0 flex-1">
@@ -255,7 +258,7 @@ function Detail({ id }: { id: number }) {
             <Segmented
               label={tr("detail.section")}
               value={tab}
-              onChange={(t) => { setTab(t); setLimit(40); }}
+              onChange={(t) => updateView(id, { tab: t, limit: 40 })}
               options={[
                 { value: "recipes", label: tr("detail.tabs.recipes", { n: counts.recipes }) },
                 { value: "partners", label: tr("detail.tabs.partners", { n: counts.partners }) },
@@ -269,7 +272,7 @@ function Detail({ id }: { id: number }) {
                 size="sm"
                 label={tr("detail.compatibility")}
                 value={showIncompatible ? "no" : "yes"}
-                onChange={(v) => { setShowIncompatible(v === "no"); setLimit(40); }}
+                onChange={(v) => updateView(id, { showIncompatible: v === "no", limit: 40 })}
                 options={[{ value: "yes", label: tr("detail.canUse") }, { value: "no", label: tr("detail.cannotUse") }]}
               />
             </div>
@@ -299,7 +302,7 @@ function Detail({ id }: { id: number }) {
             )}
             {counts[tab] > limit && (
               <li className="pt-2 text-center">
-                <Button variant="outline" onClick={() => setLimit((l) => l + 200)}>{tr("ui.showMore", { n: counts[tab] - limit })}</Button>
+                <Button variant="outline" onClick={() => updateView(id, { limit: limit + 200 })}>{tr("ui.showMore", { n: counts[tab] - limit })}</Button>
               </li>
             )}
           </ul>
@@ -332,7 +335,6 @@ function StarPrompt({ uid }: { uid: string }) {
   const field = useBoard((s) => s.field);
   const enemy = useBoard((s) => s.enemy);
   const close = () => useUi.setState({ starFor: null });
-  useEscape(close);
   const hiddenList = useBoard((s) => s.hidden);
   const mine = field.find((c) => c.uid === uid);
   const known = mine ?? enemy.find((c) => c.uid === uid);
@@ -403,10 +405,10 @@ function StarPrompt({ uid }: { uid: string }) {
 export function Overlays() {
   const starFor = useUi((s) => s.starFor);
   const picker = useUi((s) => s.picker);
-  const detailId = useUi((s) => s.detailId);
+  const detailId = useUi((s) => s.detail?.id);
   return (
     <>
-      {detailId !== null && <Detail key={detailId} id={detailId} />}
+      {detailId !== undefined && <Detail key={detailId} id={detailId} />}
       {picker && <Picker />}
       {starFor && <StarPrompt key={starFor} uid={starFor} />}
       <Toast />

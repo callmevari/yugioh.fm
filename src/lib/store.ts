@@ -263,16 +263,28 @@ interface PickerRequest {
   onPick: (cardId: number) => string | null | void;
 }
 
+interface DetailView {
+  id: number;
+  tab: "recipes" | "partners" | "equips";
+  limit: number;
+  showIncompatible: boolean;
+  scrollTop: number;
+}
+
 interface UiState {
   picker: PickerRequest | null;
-  detailId: number | null;
+  detail: DetailView | null;
+  detailHistory: DetailView[];
   highlight: string[];
   /** uid of the board card whose guardian star is being asked. */
   starFor: string | null;
   toast: { id: number; msg: string; tone: "ok" | "warn" } | null;
   openPicker: (req: PickerRequest) => void;
   closePicker: () => void;
-  openDetail: (id: number | null) => void;
+  openDetail: (id: number) => void;
+  updateDetailView: (id: number, patch: Partial<Omit<DetailView, "id">>) => void;
+  backDetail: () => void;
+  closeDetail: () => void;
   setHighlight: (uids: string[]) => void;
   notify: (msg: string, tone?: "ok" | "warn") => void;
 }
@@ -280,13 +292,26 @@ interface UiState {
 let toastSeq = 0;
 export const useUi = create<UiState>((set) => ({
   picker: null,
-  detailId: null,
+  detail: null,
+  detailHistory: [],
   highlight: [],
   starFor: null,
   toast: null,
   openPicker: (picker) => set({ picker }),
   closePicker: () => set({ picker: null }),
-  openDetail: (detailId) => set({ detailId }),
+  openDetail: (id) => set((s) => {
+    if (!isValidId(id) || s.detail?.id === id) return s;
+    return {
+      detail: { id, tab: "recipes", limit: 40, showIncompatible: false, scrollTop: 0 },
+      detailHistory: s.detail ? [...s.detailHistory, s.detail] : [],
+    };
+  }),
+  updateDetailView: (id, patch) => set((s) => s.detail?.id === id ? { detail: { ...s.detail, ...patch } } : s),
+  backDetail: () => set((s) => {
+    const previous = s.detailHistory.at(-1);
+    return previous ? { detail: previous, detailHistory: s.detailHistory.slice(0, -1) } : s;
+  }),
+  closeDetail: () => set({ detail: null, detailHistory: [] }),
   setHighlight: (highlight) => set({ highlight }),
   notify: (msg, tone = "ok") => set({ toast: { id: ++toastSeq, msg, tone } }),
 }));

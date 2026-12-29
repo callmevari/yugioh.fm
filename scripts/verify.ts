@@ -318,6 +318,39 @@ ok(effectOf(byName("Dark Hole"))!.hits!.side === "both" && effectOf(byName("Raig
   useUi.setState({ starFor: null });
 }
 
+// Nested card details keep a separate view for every visit.
+{
+  const ui = () => useUi.getState();
+  const brain = byName("Ancient Brain"), skull = byName("Summoned Skull"), dragon = byName("B. Skull Dragon");
+  const sword = byName("Legendary Sword");
+
+  ui().closeDetail();
+  ui().openDetail(brain);
+  ui().updateDetailView(brain, { tab: "partners", limit: 240, scrollTop: 850 });
+  ui().openDetail(skull);
+  ui().updateDetailView(skull, { tab: "partners", scrollTop: 320 });
+  ui().openDetail(dragon);
+  ok(ui().detail?.id === dragon && ui().detail?.tab === "recipes" && ui().detail?.scrollTop === 0, "a linked detail starts at the default tab and scroll position");
+  ui().backDetail();
+  ok(ui().detail?.id === skull && ui().detail?.tab === "partners" && ui().detail?.scrollTop === 320, "back restores Summoned Skull's tab and scroll position");
+  ui().backDetail();
+  ok(ui().detail?.id === brain && ui().detail?.tab === "partners" && ui().detail?.scrollTop === 850 && ui().detail?.limit === 240, "back restores Ancient Brain's tab, scroll position and expanded list");
+  ui().backDetail();
+  ui().openDetail(brain);
+  ok(ui().detail?.id === brain && ui().detailHistory.length === 0, "back at the first detail and opening the current card leave history unchanged");
+
+  ui().openDetail(sword);
+  ui().updateDetailView(sword, { tab: "equips", showIncompatible: true, scrollTop: 500 });
+  ui().openDetail(brain);
+  ok(ui().detail?.id === brain && ui().detail?.tab === "recipes", "revisiting a card starts a separate view");
+  ui().backDetail();
+  ok(ui().detail?.id === sword && ui().detail?.tab === "equips" && ui().detail?.showIncompatible === true && ui().detail?.scrollTop === 500, "back also restores the equipment compatibility filter");
+  ui().closeDetail();
+  ui().openDetail(dragon);
+  ok(ui().detail?.tab === "recipes" && ui().detail?.limit === 40 && ui().detailHistory.length === 0, "closing the detail ends the navigation session");
+  ui().closeDetail();
+}
+
 // Translations: the three languages carry the same keys, and every tr("literal.key") used in the code exists.
 {
   const es = new Set(allKeys("es"));
