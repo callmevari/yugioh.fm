@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "export": "STATIC_EXPORT=1 next build",
+    "sitemap": "tsx scripts/sitemap.ts",
+    "export": "tsx scripts/sitemap.ts && STATIC_EXPORT=1 next build",
     "deploy": "bash scripts/deploy.sh",
     "lint": "eslint",
     "verify": "tsx scripts/verify.ts"

@@ -53,7 +53,7 @@ function Logo() {
         <circle cx="15" cy="12" r="6.25" stroke="#45d19a" strokeWidth="1.5" />
         <path d="M12 6.5a6.25 6.25 0 0 1 0 11 6.25 6.25 0 0 1 0-11Z" fill="#f0c869" fillOpacity=".9" />
       </svg>
-      <span className="hidden text-[15px] font-semibold tracking-tight min-[520px]:inline">Meld</span>
+      <span className="hidden text-[15px] font-semibold tracking-tight min-[520px]:inline">Forbidden Memories</span>
     </>
   );
 }
@@ -64,7 +64,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-bg/70 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-[1400px] items-center gap-3 px-4 sm:gap-6 sm:px-6">
-        <Link href="/" aria-label="Meld · Forbidden Memories" className="flex shrink-0 items-center gap-2.5">
+        <Link href="/" aria-label="ForbiddenMemories.net" className="flex shrink-0 items-center gap-2.5">
           <Logo />
         </Link>
         <nav className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto sm:ml-4 sm:gap-1">

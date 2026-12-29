@@ -6,7 +6,7 @@ import { useBoard, useUi } from "../src/lib/store";
 import { LOCALES, allKeys, tr, useLocale } from "../src/i18n";
 import { duel, equipped, equipsFor, starEdges, starRisks } from "../src/lib/analysis";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { CARDS, getCard, isMonster } from "../src/lib/cards";
+import { CARDS, cardBySlug, cardSlug, getCard, isMonster } from "../src/lib/cards";
 import { findCombos, sortCombos } from "../src/lib/engine";
 import { EQUIP_IDS, FUSION_COUNT, canEquip, fuse, monstersForEquip, partnersOf, recipesFor } from "../src/lib/fusions";
 import { terrainReport } from "../src/lib/analysis";
@@ -350,6 +350,8 @@ ok(effectOf(byName("Dark Hole"))!.hits!.side === "both" && effectOf(byName("Raig
   ok(ui().detail?.tab === "recipes" && ui().detail?.limit === 40 && ui().detailHistory.length === 0, "closing the detail ends the navigation session");
   ui().closeDetail();
 }
+
+ok(new Set(CARDS.map(cardSlug)).size === CARDS.length && CARDS.every((c) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(cardSlug(c)) && cardBySlug(cardSlug(c)) === c), "every card has its own URL name");
 
 // Translations: the three languages carry the same keys, and every tr("literal.key") used in the code exists.
 {

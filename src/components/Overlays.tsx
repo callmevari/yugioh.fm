@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { CARDS, getCard, isMonster, pad3, rankByQuery, searchCards, sortCards } from "@/lib/cards";
+import Link from "next/link";
+import { CARDS, cardPath, getCard, isMonster, pad3, rankByQuery, searchCards, sortCards } from "@/lib/cards";
 import { equipsForMonster, monstersForEquip, partnersOf, recipesFor } from "@/lib/fusions";
 import { tr, useLocale } from "@/i18n";
 import { cx } from "@/lib/hooks";
@@ -252,6 +253,7 @@ function Detail({ id }: { id: number }) {
             {!isMonster(card) && <Button variant="outline" onClick={() => toBoard("magic")}>+ Magic & Trap</Button>}
             {isMonster(card) && <Button variant="outline" onClick={() => toBoard("enemy")}>+ Enemy</Button>}
             <Button variant="outline" onClick={() => { setBoard({ targetId: id }); notify(tr("detail.targetSet", { name: card.name })); }}>{tr("detail.setTarget")}</Button>
+            <Link data-card-page-link href={cardPath(card)} onClick={close} className="inline-flex items-center rounded-lg px-2 py-1.5 text-xs font-medium text-hand hover:underline">{tr("detail.openPage") + " →"}</Link>
           </div>
           <CardRules card={card} />
           <div className="sticky top-0 z-10 border-y border-line bg-panel/95 px-5 py-2 backdrop-blur">

@@ -36,6 +36,7 @@ import es_rules from "./locales/es/rules.json";
 import es_effects from "./locales/es/effects.json";
 import es_analysis from "./locales/es/analysis.json";
 import es_keys from "./locales/es/keys.json";
+import es_cardPage from "./locales/es/cardPage.json";
 import en_header from "./locales/en/header.json";
 import en_ui from "./locales/en/ui.json";
 import en_board from "./locales/en/board.json";
@@ -61,6 +62,7 @@ import en_rules from "./locales/en/rules.json";
 import en_effects from "./locales/en/effects.json";
 import en_analysis from "./locales/en/analysis.json";
 import en_keys from "./locales/en/keys.json";
+import en_cardPage from "./locales/en/cardPage.json";
 import pt_header from "./locales/pt/header.json";
 import pt_ui from "./locales/pt/ui.json";
 import pt_board from "./locales/pt/board.json";
@@ -86,6 +88,7 @@ import pt_rules from "./locales/pt/rules.json";
 import pt_effects from "./locales/pt/effects.json";
 import pt_analysis from "./locales/pt/analysis.json";
 import pt_keys from "./locales/pt/keys.json";
+import pt_cardPage from "./locales/pt/cardPage.json";
 
 export const LOCALES = ["es", "en", "pt"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -96,9 +99,9 @@ export const LOCALE_STORAGE_KEY = "meld-locale";
 
 type Tree = { [key: string]: string | Tree };
 const DICT: Record<Locale, Record<string, Tree>> = {
-  es: { header: es_header, ui: es_ui, board: es_board, zones: es_zones, fusions: es_fusions, equips: es_equips, terrainPanel: es_terrainPanel, support: es_support, battle: es_battle, picker: es_picker, detail: es_detail, starPrompt: es_starPrompt, cardRules: es_cardRules, explorer: es_explorer, lab: es_lab, mechanics: es_mechanics, stars: es_stars, terrainGuide: es_terrainGuide, magicGuide: es_magicGuide, footer: es_footer, store: es_store, rules: es_rules, effects: es_effects, analysis: es_analysis, keys: es_keys },
-  en: { header: en_header, ui: en_ui, board: en_board, zones: en_zones, fusions: en_fusions, equips: en_equips, terrainPanel: en_terrainPanel, support: en_support, battle: en_battle, picker: en_picker, detail: en_detail, starPrompt: en_starPrompt, cardRules: en_cardRules, explorer: en_explorer, lab: en_lab, mechanics: en_mechanics, stars: en_stars, terrainGuide: en_terrainGuide, magicGuide: en_magicGuide, footer: en_footer, store: en_store, rules: en_rules, effects: en_effects, analysis: en_analysis, keys: en_keys },
-  pt: { header: pt_header, ui: pt_ui, board: pt_board, zones: pt_zones, fusions: pt_fusions, equips: pt_equips, terrainPanel: pt_terrainPanel, support: pt_support, battle: pt_battle, picker: pt_picker, detail: pt_detail, starPrompt: pt_starPrompt, cardRules: pt_cardRules, explorer: pt_explorer, lab: pt_lab, mechanics: pt_mechanics, stars: pt_stars, terrainGuide: pt_terrainGuide, magicGuide: pt_magicGuide, footer: pt_footer, store: pt_store, rules: pt_rules, effects: pt_effects, analysis: pt_analysis, keys: pt_keys },
+  es: { header: es_header, ui: es_ui, board: es_board, zones: es_zones, fusions: es_fusions, equips: es_equips, terrainPanel: es_terrainPanel, support: es_support, battle: es_battle, picker: es_picker, detail: es_detail, starPrompt: es_starPrompt, cardRules: es_cardRules, explorer: es_explorer, lab: es_lab, mechanics: es_mechanics, stars: es_stars, terrainGuide: es_terrainGuide, magicGuide: es_magicGuide, footer: es_footer, store: es_store, rules: es_rules, effects: es_effects, analysis: es_analysis, keys: es_keys, cardPage: es_cardPage },
+  en: { header: en_header, ui: en_ui, board: en_board, zones: en_zones, fusions: en_fusions, equips: en_equips, terrainPanel: en_terrainPanel, support: en_support, battle: en_battle, picker: en_picker, detail: en_detail, starPrompt: en_starPrompt, cardRules: en_cardRules, explorer: en_explorer, lab: en_lab, mechanics: en_mechanics, stars: en_stars, terrainGuide: en_terrainGuide, magicGuide: en_magicGuide, footer: en_footer, store: en_store, rules: en_rules, effects: en_effects, analysis: en_analysis, keys: en_keys, cardPage: en_cardPage },
+  pt: { header: pt_header, ui: pt_ui, board: pt_board, zones: pt_zones, fusions: pt_fusions, equips: pt_equips, terrainPanel: pt_terrainPanel, support: pt_support, battle: pt_battle, picker: pt_picker, detail: pt_detail, starPrompt: pt_starPrompt, cardRules: pt_cardRules, explorer: pt_explorer, lab: pt_lab, mechanics: pt_mechanics, stars: pt_stars, terrainGuide: pt_terrainGuide, magicGuide: pt_magicGuide, footer: pt_footer, store: pt_store, rules: pt_rules, effects: pt_effects, analysis: pt_analysis, keys: pt_keys, cardPage: pt_cardPage },
 };
 
 export const isLocale = (v: unknown): v is Locale => (LOCALES as readonly unknown[]).includes(v);

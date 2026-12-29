@@ -46,3 +46,4 @@ next-env.d.ts
 
 # game logo supplied by the user (not ours to redistribute in the repo)
 /public/brand/
+/public/favicon.ico

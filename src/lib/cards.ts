@@ -82,3 +82,10 @@ export function sortCards(list: Card[], key: SortKey, dir: "asc" | "desc"): Card
     return m * (a[p] - b[p]) || m * (a[s] - b[s]) || a.id - b.id;
   });
 }
+
+/** URL name of a card: "Blue-eyes White Dragon" -> "blue-eyes-white-dragon". Unique across the 722 cards (checked by verify). */
+export const cardSlug = (c: Card) => c.name.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const BY_SLUG = new Map(CARDS.map((c) => [cardSlug(c), c]));
+export const cardBySlug = (slug: string): Card | undefined => BY_SLUG.get(slug);
+/** Address of the card's own page. */
+export const cardPath = (c: Card) => "/cards/" + cardSlug(c) + "/";

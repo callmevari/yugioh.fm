@@ -13,4 +13,4 @@ aws s3 sync out/cards "s3://$BUCKET/cards" --exclude "*.html" --exclude "*.txt" 
 # Pages and the rest: always revalidated, so a deploy shows up at once.
 aws s3 sync out "s3://$BUCKET" --delete --exclude "_next/*" --exclude "cards/*.webp" --exclude "cards/*.jpg" --cache-control "public,max-age=0,must-revalidate" --only-show-errors
 aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/*" --query Invalidation.Id --output text
-echo "Published: https://d1gt7gohelpt5z.cloudfront.net"
+echo "Published: https://forbiddenmemories.net (CloudFront: https://d1gt7gohelpt5z.cloudfront.net)"

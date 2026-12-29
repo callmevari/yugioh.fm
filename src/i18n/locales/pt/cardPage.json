@@ -1,0 +1,27 @@
+{
+  "breadcrumb": "Cartas",
+  "intro": {
+    "monster": "{name} é um monstro do tipo {type}, atributo {attr} e nível {level}, com {atk} de ATK e {def} de DEF, em Yu-Gi-Oh! Forbidden Memories (PS1).",
+    "support": "{name} é uma carta do tipo {type} em Yu-Gi-Oh! Forbidden Memories (PS1).",
+    "madeBy": "Pode ser obtida com {n} fusões diferentes.",
+    "madeByOne": "Pode ser obtida com uma fusão.",
+    "notMade": "Não pode ser obtida por fusão.",
+    "usedIn": "Serve de material em {n} fusões.",
+    "usedInOne": "Serve de material em uma fusão.",
+    "notUsed": "Não serve de material em nenhuma fusão."
+  },
+  "number": "Carta n.º {n} de {total}",
+  "addTo": "Adicionar ao tabuleiro",
+  "openBoard": "Ir para o tabuleiro",
+  "setTarget": "Buscar como fundi-la",
+  "recipes": "Fusões que dão {name}",
+  "partners": "Fusões em que {name} participa",
+  "equipsMonster": "Equips que {name} pode usar",
+  "equipsEquip": "Monstros que podem usar {name}",
+  "showing": "Mostrando {shown} de {total}",
+  "more": "Mostrar mais",
+  "prev": "Anterior",
+  "next": "Próxima",
+  "all": "Todas as cartas",
+  "result": "dá"
+}

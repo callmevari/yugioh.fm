@@ -1,0 +1,27 @@
+{
+  "breadcrumb": "Cards",
+  "intro": {
+    "monster": "{name} is a {type} monster, {attr} attribute, level {level}, with {atk} ATK and {def} DEF, in Yu-Gi-Oh! Forbidden Memories (PS1).",
+    "support": "{name} is a {type} card in Yu-Gi-Oh! Forbidden Memories (PS1).",
+    "madeBy": "It can be made with {n} different fusions.",
+    "madeByOne": "It can be made with one fusion.",
+    "notMade": "It cannot be made by fusion.",
+    "usedIn": "It is a material in {n} fusions.",
+    "usedInOne": "It is a material in one fusion.",
+    "notUsed": "It is not a material in any fusion."
+  },
+  "number": "Card no. {n} of {total}",
+  "addTo": "Add to the board",
+  "openBoard": "Go to the board",
+  "setTarget": "Find how to fuse it",
+  "recipes": "Fusions that make {name}",
+  "partners": "Fusions that use {name}",
+  "equipsMonster": "Equips {name} can use",
+  "equipsEquip": "Monsters that can use {name}",
+  "showing": "Showing {shown} of {total}",
+  "more": "Show more",
+  "prev": "Previous",
+  "next": "Next",
+  "all": "All cards",
+  "result": "makes"
+}

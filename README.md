@@ -1,4 +1,4 @@
-# Meld — fusiones de Forbidden Memories
+# ForbiddenMemories.net — fusiones de Forbidden Memories
 
 Calculadora de fusiones no oficial para **Yu-Gi-Oh! Forbidden Memories (PS1)**.
 
@@ -36,9 +36,10 @@ Nada se infiere: si un par no está en la tabla, no fusiona ni equipa. La app no
 
 ## Publicación
 
-Sitio 100 % estático (sin backend): S3 privado + CloudFront. URL: https://d1gt7gohelpt5z.cloudfront.net
+Sitio 100 % estático (sin backend): S3 privado + CloudFront. URL: https://forbiddenmemories.net (CloudFront: https://d1gt7gohelpt5z.cloudfront.net)
 
 - `npm run export` genera `out/`; `npm run deploy` lo construye, lo sube y limpia la caché (necesita `aws login`).
+- Cada carta tiene página propia (`/cards/<nombre>/`, 722 en total) con sus datos, estrellas, terrenos y fusiones; `npm run export` regenera `sitemap.xml` con todas.
 - SEO: título, descripción, enlace canónico y vista previa para redes por página (`src/lib/site.ts`), `public/robots.txt`, `public/sitemap.xml`, `public/og.png`.
 - Al cambiar de dominio: `NEXT_PUBLIC_SITE_URL` (o el valor por defecto en `src/lib/site.ts`), `robots.txt` y `sitemap.xml`.
 

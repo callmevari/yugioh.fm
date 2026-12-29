@@ -27,5 +27,6 @@
     "recipes": "No fusion produces this card.",
     "partners": "This card is not part of any fusion.",
     "equips": "No compatible equips."
-  }
+  },
+  "openPage": "Open the card page"
 }
