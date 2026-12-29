@@ -5,7 +5,8 @@ import { persist } from "zustand/middleware";
 import { tr } from "@/i18n";
 import { getCard, isMonster, isValidId } from "./cards";
 import type { ComboSort } from "./engine";
-import { cardStars, isStar, terrainByCard } from "./rules";
+import { canEquip } from "./fusions";
+import { cardStars, clampStat, equipBonus, isStar, terrainByCard } from "./rules";
 import type { BoardCard, BoardZone, HiddenCard, OwnZone } from "./types";
 
 /** Original game limits: 5 cards in hand, 5 monster slots on the field. */
@@ -44,13 +45,14 @@ interface BoardState {
   move: (uid: string, to: OwnZone) => string | null;
   /** Sets (or clears) the guardian star chosen for a monster on FIELD or ENEMY FIELD. */
   setStar: (uid: string, star: string | null) => void;
-  /** Snapshot taken before the last played fusion, for a one-step undo. Not persisted. */
-  undo: { hand: BoardCard[]; field: BoardCard[] } | null;
+  /** Snapshot taken before the last fusion or equip, for a one-step undo. Not persisted. */
+  undo: { hand: BoardCard[]; field: BoardCard[]; magic?: BoardCard[] } | null;
   /**
    * Plays a fusion: removes its materials and puts the result on the FIELD
-   * (in the slot of the field material when there was one). Returns an error message or null.
+   * (in the slot of the field material when there was one). An optional equip is applied
+   * to the result in the same play. A single matching monster can be equipped directly.
    */
-  play: (materialUids: string[], resultId: number) => string | null;
+  play: (materialUids: string[], resultId: number, equipUid?: string) => string | null;
   undoPlay: () => void;
   /**
    * Uses a field magic card from HAND or the MAGIC & TRAP row: the terrain changes and the card
@@ -73,14 +75,23 @@ const check = (s: BoardState, zone: BoardZone, cardId: number): string | null =>
   return null;
 };
 
-const withStar = (c: BoardCard, star: unknown): BoardCard =>
-  cardStars(getCard(c.cardId)).some((s) => s === star) ? { ...c, star: star as string } : { uid: c.uid, cardId: c.cardId };
+const withStar = (card: BoardCard, star: unknown): BoardCard => {
+  const next = { ...card };
+  if (typeof star === "string" && cardStars(getCard(card.cardId)).some((s) => s === star)) next.star = star;
+  else delete next.star;
+  return next;
+};
 /** Opens the "which guardian star?" question for a monster that just reached a field. */
 const askStar = (id: string) => useUi.setState({ starFor: id });
 
-const clean = (v: unknown): BoardCard[] =>
+const clean = (v: unknown, keepEquipBonus = false): BoardCard[] =>
   Array.isArray(v)
-    ? v.filter((c) => c && typeof c.uid === "string" && isValidId(c.cardId)).map((c) => withStar({ uid: c.uid, cardId: c.cardId }, c.star))
+    ? v.filter((c) => c && typeof c.uid === "string" && isValidId(c.cardId)).map((c) => {
+        const card = withStar({ uid: c.uid, cardId: c.cardId }, c.star);
+        return keepEquipBonus && Number.isSafeInteger(c.equipBonus) && c.equipBonus > 0
+          ? { ...card, equipBonus: clampStat(c.equipBonus) }
+          : card;
+      })
     : [];
 
 export const useBoard = create<BoardState>()(
@@ -155,14 +166,18 @@ export const useBoard = create<BoardState>()(
         set((s) => ({ field: upd(s.field), enemy: upd(s.enemy), hidden: updHidden(s.hidden) }));
       },
       undo: null,
-      play: (uids, resultId) => {
+      play: (uids, resultId, equipUid) => {
         const s = get();
         const used = new Set(uids);
         if (uids.some((id) => !s.hand.some((c) => c.uid === id) && !s.field.some((c) => c.uid === id))) return tr("store.cardsGone");
+        const equip = [...s.hand, ...s.magic].find((c) => c.uid === equipUid);
+        if (equipUid !== undefined && (!equip || used.has(equipUid) || !canEquip(equip.cardId, resultId))) return tr("equips.unavailable");
         const slot = s.field.findIndex((c) => used.has(c.uid));
-        const hand = s.hand.filter((c) => !used.has(c.uid));
+        const current = slot >= 0 && equip && used.size === 1 && s.field[slot].cardId === resultId ? s.field[slot] : undefined;
+        const hand = s.hand.filter((c) => !used.has(c.uid) && c.uid !== equipUid);
         const field = s.field.filter((c) => !used.has(c.uid));
-        const card = { uid: uid(), cardId: resultId };
+        const card: BoardCard = current ? { ...current } : { uid: uid(), cardId: resultId };
+        if (equip) card.equipBonus = clampStat((card.equipBonus ?? 0) + equipBonus(equip.cardId));
         if (isMonster(getCard(resultId))) {
           const limit = s.gameLimits ? GAME_LIMIT : FREE_LIMIT;
           if (slot < 0 && field.length >= limit) return tr("store.fieldFullForFusion", { zone: ZONE_LABEL.field, limit });
@@ -172,14 +187,18 @@ export const useBoard = create<BoardState>()(
           // Non-monster results have no monster slot: they stay available in the hand.
           hand.push(card);
         }
-        set({ hand, field, undo: { hand: s.hand, field: s.field } });
+        const magic = s.magic.some((c) => c.uid === equipUid) ? s.magic.filter((c) => c.uid !== equipUid) : s.magic;
+        const undo = { hand: s.hand, field: s.field, ...(magic !== s.magic && { magic: s.magic }) };
+        set({ hand, field, magic, undo });
         // Asked once the fusion animation has landed.
-        if (isMonster(getCard(resultId))) setTimeout(() => askStar(card.uid), 640);
+        if (!current && isMonster(getCard(resultId))) setTimeout(() => {
+          if (get().field.some((c) => c.uid === card.uid && !c.star)) askStar(card.uid);
+        }, 640);
         return null;
       },
       undoPlay: () => {
         const u = get().undo;
-        if (u) set({ hand: u.hand, field: u.field, undo: null });
+        if (u) set({ ...u, undo: null });
         useUi.setState({ starFor: null });
       },
       useTerrainCard: (id) => {
@@ -216,7 +235,7 @@ export const useBoard = create<BoardState>()(
           ...current,
           ...p,
           hand: clean(p.hand),
-          field: clean(p.field).filter((c) => isMonster(getCard(c.cardId))),
+          field: clean(p.field, true).filter((c) => isMonster(getCard(c.cardId))),
           enemy: clean(p.enemy).filter((c) => isMonster(getCard(c.cardId))),
           magic: clean(p.magic).filter((c) => !isMonster(getCard(c.cardId))),
           hidden: Array.isArray(p.hidden)

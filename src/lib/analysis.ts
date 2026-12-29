@@ -1,6 +1,6 @@
 import { tr } from "@/i18n";
 import { canEquip as fitsEquip } from "./fusions";
-import { clampStat as capStat, equipBonus as bonusOf } from "./rules";
+import { equipBonus as bonusOf } from "./rules";
 import { cardStars as edgeStars, isStar as isEdgeStar, chosenStar, fieldStats as duelStats, starMatchup, type Star as EdgeStar } from "./rules";
 import { getCard as duelCard } from "./cards";
 import type { BoardCard as DuelCard } from "./types";
@@ -67,7 +67,7 @@ export function duel(mine: DuelCard, theirs: DuelCard, terrain: number) {
   const a = chosenStar(mine), b = chosenStar(theirs);
   if (!a || !b) return null;
   const bonus = starMatchup(a, b);
-  const m = duelStats(duelCard(mine.cardId), terrain), e = duelStats(duelCard(theirs.cardId), terrain);
+  const m = duelStats(duelCard(mine.cardId), terrain, mine.equipBonus), e = duelStats(duelCard(theirs.cardId), terrain, theirs.equipBonus);
   return {
     bonus,
     /** ATK against ATK, whoever attacks. */
@@ -157,7 +157,7 @@ export function equipsFor(monsterId: number, hand: DuelCard[], magic: DuelCard[]
 }
 
 /** Stats of a monster on the given terrain after one equip. */
-export function equipped(monsterId: number, bonus: number, terrain: number) {
-  const s = duelStats(duelCard(monsterId), terrain);
-  return { from: s, atk: capStat(s.atk + bonus), def: capStat(s.def + bonus) };
+export function equipped(monsterId: number, bonus: number, terrain: number, currentBonus = 0) {
+  const card = getCard(monsterId);
+  return { from: fieldStats(card, terrain, currentBonus), ...fieldStats(card, terrain, currentBonus + bonus) };
 }

@@ -2,5 +2,9 @@
   "after": "Depois você pode equipar",
   "afterMany": "Depois você pode equipar (um ou vários)",
   "badge": "Equips",
-  "direct": "Compatíveis com suas cartas, sem fundir"
+  "direct": "Equipamentos compatíveis com seus monstros",
+  "equip": "Equipar",
+  "fuseAndEquip": "Fundir e equipar",
+  "applied": "+{bonus} por equipamento",
+  "unavailable": "O equipamento não está disponível ou é incompatível com esse monstro"
 }

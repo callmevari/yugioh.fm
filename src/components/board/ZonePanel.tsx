@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { getCard, isMonster } from "@/lib/cards";
 import { tr } from "@/i18n";
 import { cx } from "@/lib/hooks";
-import { chosenStar, getTerrain, isStar, terrainByCard, terrainDelta } from "@/lib/rules";
+import { chosenStar, fieldStats, getTerrain, isStar, terrainByCard } from "@/lib/rules";
 import { FREE_LIMIT, GAME_LIMIT, ZONE_LABEL, useBoard, useUi } from "@/lib/store";
 import type { BoardCard, BoardZone, HiddenCard, OwnZone } from "@/lib/types";
 import { CardFace } from "../CardFace";
@@ -54,7 +54,8 @@ function Tile({ item, zone }: { item: BoardCard; zone: BoardZone }) {
   const other: OwnZone = zone !== "hand" ? "hand" : isMonster(card) ? "field" : "magic";
   const onField = zone === "field" || zone === "enemy";
   const warn = (err: string | null) => err && notify(err, "warn");
-  const delta = terrainDelta(terrain, card);
+  const stats = fieldStats(card, terrain, item.equipBonus);
+  const delta = stats.delta;
   const star = chosenStar(item);
   const enemy = useBoard((s) => s.enemy);
   const hidden = useBoard((s) => s.hidden);
@@ -120,7 +121,7 @@ function Tile({ item, zone }: { item: BoardCard; zone: BoardZone }) {
         !lit && "hover:-translate-y-0.5",
       )}
     >
-      <CardFace card={card} delta={delta} />
+      <CardFace card={card} stats={stats} />
       {delta !== 0 && (
         <span className={cx("absolute left-1.5 rounded bg-black/70 px-1 py-0.5 backdrop-blur", onField ? "top-9" : "top-6")} title={tr("zones.terrainDelta", { sign: delta > 0 ? "+" : "−" })}>
           <Delta value={delta} />

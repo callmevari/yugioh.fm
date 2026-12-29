@@ -214,7 +214,7 @@ function SupportRules({ card }: { card: Card }) {
               <ul>
                 {[...mine].sort((a, b) => Number(canEquip(card.id, b.cardId)) - Number(canEquip(card.id, a.cardId))).map((m) => {
                   const ok = canEquip(card.id, m.cardId);
-                  const base = fieldStats(m.card, m.zone === "field" ? terrain : 0).atk;
+                  const base = fieldStats(m.card, m.zone === "field" ? terrain : 0, m.equipBonus).atk;
                   return (
                     <SlotRow key={m.uid} slot={m} ok={ok} right={ok ? (
                       <span className="shrink-0 font-mono text-[10.5px] tnum text-muted">{base + "→"}<span className="font-semibold text-up">{clampStat(base + equipBonus(card.id))}</span></span>
@@ -300,7 +300,7 @@ function SupportRules({ card }: { card: Card }) {
             ) : (
               <ul>
                 {targets.map((m) => {
-                  const atk = fieldStats(m.card, terrain).atk;
+                  const atk = fieldStats(m.card, terrain, m.equipBonus).atk;
                   return <SlotRow key={m.uid} slot={m} ok={hits.test(m.card, atk)} right={<span className="shrink-0 font-mono text-[10.5px] tnum text-muted">{"ATK " + atk}</span>} />;
                 })}
               </ul>

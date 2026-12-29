@@ -109,9 +109,9 @@ export const terrainDelta = (terrainId: number, card: Card): number =>
 export const STAT_MAX = 9999;
 /** Stats are clamped to 0..9999 after modifiers, as the game does. */
 export const clampStat = (n: number) => Math.max(0, Math.min(STAT_MAX, n));
-export const fieldStats = (card: Card, terrainId: number) => {
+export const fieldStats = (card: Card, terrainId: number, bonus = 0) => {
   const delta = terrainDelta(terrainId, card);
-  return { delta, atk: clampStat(card.atk + delta), def: clampStat(card.def + delta) };
+  return { delta, atk: clampStat(clampStat(card.atk + delta) + bonus), def: clampStat(clampStat(card.def + delta) + bonus) };
 };
 
 /* ------------------------------------------------------------------ */

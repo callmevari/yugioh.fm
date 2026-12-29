@@ -77,7 +77,7 @@ export function BattlePanel() {
             <ul className="mt-2.5 space-y-2.5 border-t border-line pt-2.5">
               {field.map((m) => {
                 const mc = getCard(m.cardId);
-                const ms = fieldStats(mc, terrain);
+                const ms = fieldStats(mc, terrain, m.equipBonus);
                 const mChosen = chosenStar(m);
                 const mStars = mChosen ? [mChosen] : stars(mc);
                 const d = duel(m, e, terrain);

@@ -19,12 +19,12 @@ export function ComboRow({ combo, rank }: { combo: Combo; rank?: number }) {
   const setHighlight = useUi((s) => s.setHighlight);
   const openDetail = useUi((s) => s.openDetail);
   const notify = useUi((s) => s.notify);
-  const fuseNow = () => {
+  const fuseNow = (equipUid?: string) => {
     const uids = combo.materials.map((m) => m.uid);
     setHighlight([]);
     const before = new Set([...useBoard.getState().field, ...useBoard.getState().hand].map((c) => c.uid));
-    const ghosts = captureMaterials(uids);
-    const err = useBoard.getState().play(uids, combo.result);
+    const ghosts = captureMaterials(equipUid ? [...uids, equipUid] : uids);
+    const err = useBoard.getState().play(uids, combo.result, equipUid);
     if (!err) {
       const s = useBoard.getState();
       const made = [...s.field, ...s.hand].find((c) => !before.has(c.uid));
@@ -61,7 +61,7 @@ export function ComboRow({ combo, rank }: { combo: Combo; rank?: number }) {
         {chain && <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-muted">{tr("fusions.chain", { count: combo.materials.length })}</span>}
         <button
           data-fuse
-          onClick={fuseNow}
+          onClick={() => fuseNow()}
           title={tr("fusions.fuseTitle")}
           className="ml-auto inline-flex min-h-7 items-center gap-1 rounded-md bg-gold/15 px-2.5 text-[11px] font-semibold normal-case tracking-normal text-gold transition-all duration-150 hover:bg-gold hover:text-bg active:scale-95"
         >
@@ -116,7 +116,7 @@ export function ComboRow({ combo, rank }: { combo: Combo; rank?: number }) {
           {combo.steps.map((s) => getCard(s).name).join("  →  ")}
         </p>
       )}
-      <ComboEquips resultId={combo.result} materialUids={combo.materials.map((m) => m.uid)} />
+      <ComboEquips resultId={combo.result} materialUids={combo.materials.map((m) => m.uid)} onApply={fuseNow} />
     </li>
   );
 }

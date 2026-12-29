@@ -5,11 +5,11 @@ import { tr } from "@/i18n";
 import { getCard, isMonster } from "@/lib/cards";
 import { useBoard, useUi } from "@/lib/store";
 import { CardFace } from "../CardFace";
-import { ZoneChip } from "../ui";
+import { Button, ZoneChip } from "../ui";
 
-function Stats({ monsterId, bonus }: { monsterId: number; bonus: number }) {
+function Stats({ monsterId, bonus, currentBonus }: { monsterId: number; bonus: number; currentBonus: number }) {
   const terrain = useBoard((s) => s.terrain);
-  const e = equipped(monsterId, bonus, terrain);
+  const e = equipped(monsterId, bonus, terrain, currentBonus);
   return (
     <span className="shrink-0 text-right font-mono text-[10.5px] leading-snug tnum">
       <span className="block"><span className="text-faint">ATK </span><span className="text-muted">{e.from.atk + "→"}</span><span className="font-semibold text-up">{e.atk}</span></span>
@@ -18,7 +18,14 @@ function Stats({ monsterId, bonus }: { monsterId: number; bonus: number }) {
   );
 }
 
-function EquipLine({ monsterId, option, extraUids = [] }: { monsterId: number; option: EquipOption; extraUids?: string[] }) {
+function EquipLine({ monsterId, option, extraUids, currentBonus = 0, actionLabel, onApply }: {
+  monsterId: number;
+  option: EquipOption;
+  extraUids: string[];
+  currentBonus?: number;
+  actionLabel: string;
+  onApply: (uid: string) => void;
+}) {
   const openDetail = useUi((s) => s.openDetail);
   const setHighlight = useUi((s) => s.setHighlight);
   const card = getCard(option.cardId);
@@ -42,13 +49,14 @@ function EquipLine({ monsterId, option, extraUids = [] }: { monsterId: number; o
           <span className="font-mono text-[10px] font-semibold tnum text-up">{"+" + option.bonus}</span>
         </span>
       </span>
-      <Stats monsterId={monsterId} bonus={option.bonus} />
+      <Stats monsterId={monsterId} bonus={option.bonus} currentBonus={currentBonus} />
+      <Button variant="outline" className="max-w-24 shrink-0" onClick={() => onApply(option.uid)}>{actionLabel}</Button>
     </li>
   );
 }
 
 /** Under a fusion: the equips I hold that its result can take. */
-export function ComboEquips({ resultId, materialUids }: { resultId: number; materialUids: string[] }) {
+export function ComboEquips({ resultId, materialUids, onApply }: { resultId: number; materialUids: string[]; onApply: (uid: string) => void }) {
   const hand = useBoard((s) => s.hand);
   const magic = useBoard((s) => s.magic);
   if (!isMonster(getCard(resultId))) return null;
@@ -58,7 +66,7 @@ export function ComboEquips({ resultId, materialUids }: { resultId: number; mate
     <div className="mt-2 border-t border-line pt-2">
       <p className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-faint">{tr(options.length > 1 ? "equips.afterMany" : "equips.after")}</p>
       <ul className="space-y-1.5">
-        {options.map((o) => <EquipLine key={o.cardId} monsterId={resultId} option={o} extraUids={materialUids} />)}
+        {options.map((o) => <EquipLine key={o.cardId} monsterId={resultId} option={o} extraUids={materialUids} actionLabel={tr("equips.fuseAndEquip")} onApply={onApply} />)}
       </ul>
     </div>
   );
@@ -71,14 +79,9 @@ export function DirectEquips() {
   const magic = useBoard((s) => s.magic);
   const openDetail = useUi((s) => s.openDetail);
   const setHighlight = useUi((s) => s.setHighlight);
-  const seen = new Set<string>();
+  const notify = useUi((s) => s.notify);
   const rows = [...field.map((c) => ({ c, zone: "field" as const })), ...hand.map((c) => ({ c, zone: "hand" as const }))]
-    .filter(({ c, zone }) => {
-      const key = zone + ":" + c.cardId;
-      if (!isMonster(getCard(c.cardId)) || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    })
+    .filter(({ c }) => isMonster(getCard(c.cardId)))
     .map((r) => ({ ...r, options: equipsFor(r.c.cardId, hand, magic) }))
     .filter((r) => r.options.length);
   if (!rows.length) return null;
@@ -92,7 +95,7 @@ export function DirectEquips() {
         {rows.map(({ c, zone, options }) => {
           const card = getCard(c.cardId);
           return (
-            <li key={zone + c.cardId} className="flex items-start gap-2.5" onMouseEnter={() => setHighlight([c.uid])} onMouseLeave={() => setHighlight([])}>
+            <li key={c.uid} className="flex items-start gap-2.5" onMouseEnter={() => setHighlight([c.uid])} onMouseLeave={() => setHighlight([])}>
               <button onClick={() => openDetail(card.id)} className="w-[58px] shrink-0 text-left transition-transform duration-150 hover:-translate-y-0.5">
                 <ZoneChip zone={zone} className="mb-1" />
                 <CardFace card={card} size="sm" className={zone === "hand" ? "ring-1 ring-hand/50" : "ring-1 ring-field/50"} />
@@ -100,7 +103,13 @@ export function DirectEquips() {
               <div className="min-w-0 flex-1 pt-5">
                 <p className="mb-1.5 truncate text-xs font-medium">{card.name}</p>
                 <ul className="space-y-1.5" onMouseLeave={() => setHighlight([c.uid])}>
-                  {options.map((o) => <EquipLine key={o.cardId} monsterId={card.id} option={o} extraUids={[c.uid]} />)}
+                  {options.map((o) => (
+                    <EquipLine key={o.cardId} monsterId={card.id} option={o} extraUids={[c.uid]} currentBonus={c.equipBonus} actionLabel={tr("equips.equip")} onApply={(equipUid) => {
+                      setHighlight([]);
+                      const error = useBoard.getState().play([c.uid], c.cardId, equipUid);
+                      notify(error ?? card.name + " · " + tr("equips.applied", { bonus: o.bonus }), error ? "warn" : "ok");
+                    }} />
+                  ))}
                 </ul>
               </div>
             </li>

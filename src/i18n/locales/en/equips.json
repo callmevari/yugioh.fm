@@ -2,5 +2,9 @@
   "after": "Then you can equip it with",
   "afterMany": "Then you can equip it with (one or more)",
   "badge": "Equips",
-  "direct": "Compatible with your cards, no fusion needed"
+  "direct": "Equips compatible with your monsters",
+  "equip": "Equip",
+  "fuseAndEquip": "Fuse and equip",
+  "applied": "+{bonus} from equip",
+  "unavailable": "The equip is unavailable or incompatible with that monster"
 }

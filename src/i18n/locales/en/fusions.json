@@ -25,7 +25,7 @@
     "change": "Change target",
     "find": "◎ Find target"
   },
-  "played": "Fusion played: materials removed, result on the board.",
+  "played": "Board updated.",
   "undo": "Undo",
   "empty": {
     "boardTitle": "Your board is empty",

@@ -287,6 +287,7 @@ export function Board() {
           </div>
         )}
         {targetId !== null && <TargetPanel targetId={targetId} combos={all} />}
+        <DirectEquips />
 
         {visible.length === 0 ? (
           <Empty title={boardEmpty ? tr("fusions.empty.boardTitle") : tr("fusions.empty.noneTitle")}>
@@ -297,7 +298,6 @@ export function Board() {
             {visible.slice(0, limit).map((c, i) => <ComboRow key={c.key} combo={c} rank={i + 1} />)}
           </ul>
         )}
-        <DirectEquips />
         {visible.length > limit && (
           <div className="text-center">
             <Button variant="outline" onClick={() => setLimit((l) => l + 80)}>{tr("fusions.showMore", { count: visible.length - limit })}</Button>

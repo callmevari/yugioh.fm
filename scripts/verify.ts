@@ -203,6 +203,36 @@ ok(effectOf(byName("Dark Hole"))!.hits!.side === "both" && effectOf(byName("Raig
   ok(equipsFor(td, [bc(dt, "a")], [], ["a"]).length === 0, "an equip spent as fusion material is not offered");
 }
 
+// Playing an equip directly or together with a fusion.
+{
+  const st = () => useBoard.getState();
+  const celtic = byName("Celtic Guardian"), sword = byName("Legendary Sword"), treasure = byName("Dragon Treasure");
+  st().clear();
+  st().add("field", celtic);
+  st().add("magic", sword);
+  st().add("hand", treasure);
+  const monster = st().field[0];
+  const star = cardStars(getCard(celtic))[0];
+  st().setStar(monster.uid, star);
+  const equip = st().magic[0];
+  ok(st().play([monster.uid], celtic, st().hand[0].uid) !== null && st().hand.length === 1 && st().field[0].equipBonus === undefined, "an incompatible equip leaves the board untouched");
+  ok(st().play([monster.uid], celtic, equip.uid) === null && st().magic.length === 0 && st().field[0].uid === monster.uid && st().field[0].star === star, "equipping from the magic row consumes the card and preserves the target and its star");
+  const stats = fieldStats(getCard(celtic), 0, st().field[0].equipBonus);
+  ok(stats.atk === 1900 && stats.def === 1700, "equipping on the board updates ATK and DEF");
+  st().undoPlay();
+  ok(st().magic[0]?.uid === equip.uid && st().field[0].equipBonus === undefined, "undo restores the equip to the magic row and removes the bonus");
+
+  st().clear();
+  const time = byName("Time Wizard"), baby = byName("Baby Dragon"), thousand = byName("Thousand Dragon");
+  st().add("hand", time); st().add("hand", baby); st().add("hand", treasure);
+  const [first, second, handEquip] = st().hand;
+  ok(st().play([first.uid, second.uid], thousand, handEquip.uid) === null && st().hand.length === 0 && st().field[0]?.cardId === thousand && st().field[0].equipBonus === 500, "fusing and equipping consumes all three cards in one play");
+  st().undoPlay();
+  ok(st().hand.length === 3 && st().field.length === 0, "one undo restores the fusion materials and equip to the hand");
+  st().clear();
+  ok(fuse(byName("Harpie Lady"), byName("Elegant Egotist")) === byName("Harpie Lady Sisters"), "an equip with a fusion recipe still produces the recipe result");
+}
+
 // Face-down enemy cards.
 {
   const st = () => useBoard.getState();

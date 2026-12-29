@@ -67,9 +67,10 @@ function CardThumb({ card }: { card: Card }) {
 
 type Size = "sm" | "md" | "lg";
 
-export function CardFace({ card, size = "md", className, delta = 0 }: { card: Card; size?: Size; className?: string; /** Terrain modifier to show applied to ATK/DEF. */ delta?: number }) {
+export function CardFace({ card, size = "md", className, stats = card }: { card: Card; size?: Size; className?: string; stats?: Pick<Card, "atk" | "def"> }) {
   const monster = isMonster(card);
   const color = cardColor(card);
+  const delta = stats.atk - card.atk || stats.def - card.def;
   const [failed, setFailed] = useState(false);
   if (IMAGE_EXT && !failed) {
     return (
@@ -88,8 +89,8 @@ export function CardFace({ card, size = "md", className, delta = 0 }: { card: Ca
           <div className={cx("flex items-center justify-between font-mono tnum leading-none", size === "sm" ? "text-[9px]" : size === "lg" ? "mt-1.5 text-base" : "mt-1 text-[11px]")}>
             {monster ? (
               <>
-                <span className={cx("font-semibold", delta > 0 ? "text-up" : delta < 0 ? "text-down" : "text-gold")}>{Math.max(0, card.atk + delta)}</span>
-                {size !== "sm" && <span className={delta > 0 ? "text-up/80" : delta < 0 ? "text-down/80" : "text-white/70"}>{Math.max(0, card.def + delta)}</span>}
+                <span className={cx("font-semibold", delta > 0 ? "text-up" : delta < 0 ? "text-down" : "text-gold")}>{stats.atk}</span>
+                {size !== "sm" && <span className={delta > 0 ? "text-up/80" : delta < 0 ? "text-down/80" : "text-white/70"}>{stats.def}</span>}
               </>
             ) : (
               <span className="uppercase tracking-wider text-[color:var(--c)]">{card.type}</span>
@@ -128,8 +129,8 @@ export function CardFace({ card, size = "md", className, delta = 0 }: { card: Ca
       <div className={cx("flex items-center justify-between font-mono tnum leading-none", size === "sm" ? "mt-1 text-[9px]" : size === "lg" ? "mt-3 text-base" : "mt-1.5 text-[11px]")}>
         {monster ? (
           <>
-            <span className={cx("font-semibold", delta > 0 ? "text-up" : delta < 0 ? "text-down" : "text-gold")}>{Math.max(0, card.atk + delta)}</span>
-            {size !== "sm" && <span className={delta > 0 ? "text-up/80" : delta < 0 ? "text-down/80" : "text-white/55"}>{Math.max(0, card.def + delta)}</span>}
+            <span className={cx("font-semibold", delta > 0 ? "text-up" : delta < 0 ? "text-down" : "text-gold")}>{stats.atk}</span>
+            {size !== "sm" && <span className={delta > 0 ? "text-up/80" : delta < 0 ? "text-down/80" : "text-white/55"}>{stats.def}</span>}
           </>
         ) : (
           <span className="text-white/30">—</span>

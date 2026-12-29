@@ -103,7 +103,7 @@ export function SupportPanel() {
                   <ul className="mt-1">
                     {[...ok, ...mine.filter((m) => !ok.includes(m))].map((m) => {
                       const good = ok.includes(m);
-                      const s = fieldStats(m.card, m.zone === "field" ? terrain : 0);
+                      const s = fieldStats(m.card, m.zone === "field" ? terrain : 0, m.equipBonus);
                       return (
                         <Row key={m.uid} slot={m} ok={good}>
                           {good && (
@@ -166,7 +166,7 @@ export function SupportPanel() {
         }
         const hits = effect?.hits;
         const targets = hits ? [...theirs, ...(hits.side === "both" ? slots(field, "field") : [])] : [];
-        const struck = hits ? targets.filter((m) => hits.test(m.card, fieldStats(m.card, terrain).atk)) : [];
+        const struck = hits ? targets.filter((m) => hits.test(m.card, fieldStats(m.card, terrain, m.equipBonus).atk)) : [];
         return (
           <Block key={card.id} card={card} count={count} badge={effect ? CATEGORY_LABEL[effect.category] : card.type}>
             {hits && (
@@ -180,7 +180,7 @@ export function SupportPanel() {
                   <ul className="mt-1">
                     {[...struck, ...targets.filter((m) => !struck.includes(m))].map((m) => (
                       <Row key={m.uid} slot={m} ok={struck.includes(m)}>
-                        <span className="shrink-0 font-mono text-[10.5px] tnum text-muted">{"ATK " + fieldStats(m.card, terrain).atk}</span>
+                        <span className="shrink-0 font-mono text-[10.5px] tnum text-muted">{"ATK " + fieldStats(m.card, terrain, m.equipBonus).atk}</span>
                       </Row>
                     ))}
                   </ul>

@@ -2,5 +2,9 @@
   "after": "Después podés equiparle",
   "afterMany": "Después podés equiparle (uno o varios)",
   "badge": "Equips",
-  "direct": "Compatibles con tus cartas, sin fusionar"
+  "direct": "Equipos compatibles con tus monstruos",
+  "equip": "Equipar",
+  "fuseAndEquip": "Fusionar y equipar",
+  "applied": "+{bonus} por equipamiento",
+  "unavailable": "El equipo ya no está disponible o no es compatible con ese monstruo"
 }
