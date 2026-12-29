@@ -203,6 +203,36 @@ ok(effectOf(byName("Dark Hole"))!.hits!.side === "both" && effectOf(byName("Raig
   ok(equipsFor(td, [bc(dt, "a")], [], ["a"]).length === 0, "an equip spent as fusion material is not offered");
 }
 
+// Playing an equip directly or together with a fusion.
+{
+  const st = () => useBoard.getState();
+  const celtic = byName("Celtic Guardian"), sword = byName("Legendary Sword"), treasure = byName("Dragon Treasure");
+  st().clear();
+  st().add("field", celtic);
+  st().add("magic", sword);
+  st().add("hand", treasure);
+  const monster = st().field[0];
+  const star = cardStars(getCard(celtic))[0];
+  st().setStar(monster.uid, star);
+  const equip = st().magic[0];
+  ok(st().play([monster.uid], celtic, st().hand[0].uid) !== null && st().hand.length === 1 && st().field[0].equipBonus === undefined, "an incompatible equip leaves the board untouched");
+  ok(st().play([monster.uid], celtic, equip.uid) === null && st().magic.length === 0 && st().field[0].uid === monster.uid && st().field[0].star === star, "equipping from the magic row consumes the card and preserves the target and its star");
+  const stats = fieldStats(getCard(celtic), 0, st().field[0].equipBonus);
+  ok(stats.atk === 1900 && stats.def === 1700, "equipping on the board updates ATK and DEF");
+  st().undoPlay();
+  ok(st().magic[0]?.uid === equip.uid && st().field[0].equipBonus === undefined, "undo restores the equip to the magic row and removes the bonus");
+
+  st().clear();
+  const time = byName("Time Wizard"), baby = byName("Baby Dragon"), thousand = byName("Thousand Dragon");
+  st().add("hand", time); st().add("hand", baby); st().add("hand", treasure);
+  const [first, second, handEquip] = st().hand;
+  ok(st().play([first.uid, second.uid], thousand, handEquip.uid) === null && st().hand.length === 0 && st().field[0]?.cardId === thousand && st().field[0].equipBonus === 500, "fusing and equipping consumes all three cards in one play");
+  st().undoPlay();
+  ok(st().hand.length === 3 && st().field.length === 0, "one undo restores the fusion materials and equip to the hand");
+  st().clear();
+  ok(fuse(byName("Harpie Lady"), byName("Elegant Egotist")) === byName("Harpie Lady Sisters"), "an equip with a fusion recipe still produces the recipe result");
+}
+
 // Face-down enemy cards.
 {
   const st = () => useBoard.getState();
@@ -286,6 +316,39 @@ ok(effectOf(byName("Dark Hole"))!.hits!.side === "both" && effectOf(byName("Raig
   } else ok(false, "found a Sun vs Moon/Mercury pair for the duel test");
   st().clear();
   useUi.setState({ starFor: null });
+}
+
+// Nested card details keep a separate view for every visit.
+{
+  const ui = () => useUi.getState();
+  const brain = byName("Ancient Brain"), skull = byName("Summoned Skull"), dragon = byName("B. Skull Dragon");
+  const sword = byName("Legendary Sword");
+
+  ui().closeDetail();
+  ui().openDetail(brain);
+  ui().updateDetailView(brain, { tab: "partners", limit: 240, scrollTop: 850 });
+  ui().openDetail(skull);
+  ui().updateDetailView(skull, { tab: "partners", scrollTop: 320 });
+  ui().openDetail(dragon);
+  ok(ui().detail?.id === dragon && ui().detail?.tab === "recipes" && ui().detail?.scrollTop === 0, "a linked detail starts at the default tab and scroll position");
+  ui().backDetail();
+  ok(ui().detail?.id === skull && ui().detail?.tab === "partners" && ui().detail?.scrollTop === 320, "back restores Summoned Skull's tab and scroll position");
+  ui().backDetail();
+  ok(ui().detail?.id === brain && ui().detail?.tab === "partners" && ui().detail?.scrollTop === 850 && ui().detail?.limit === 240, "back restores Ancient Brain's tab, scroll position and expanded list");
+  ui().backDetail();
+  ui().openDetail(brain);
+  ok(ui().detail?.id === brain && ui().detailHistory.length === 0, "back at the first detail and opening the current card leave history unchanged");
+
+  ui().openDetail(sword);
+  ui().updateDetailView(sword, { tab: "equips", showIncompatible: true, scrollTop: 500 });
+  ui().openDetail(brain);
+  ok(ui().detail?.id === brain && ui().detail?.tab === "recipes", "revisiting a card starts a separate view");
+  ui().backDetail();
+  ok(ui().detail?.id === sword && ui().detail?.tab === "equips" && ui().detail?.showIncompatible === true && ui().detail?.scrollTop === 500, "back also restores the equipment compatibility filter");
+  ui().closeDetail();
+  ui().openDetail(dragon);
+  ok(ui().detail?.tab === "recipes" && ui().detail?.limit === 40 && ui().detailHistory.length === 0, "closing the detail ends the navigation session");
+  ui().closeDetail();
 }
 
 // Translations: the three languages carry the same keys, and every tr("literal.key") used in the code exists.

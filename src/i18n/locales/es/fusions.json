@@ -25,7 +25,7 @@
     "change": "Cambiar objetivo",
     "find": "◎ Buscar objetivo"
   },
-  "played": "Fusión jugada: materiales fuera, resultado en el tablero.",
+  "played": "Se actualizó el tablero.",
   "undo": "Deshacer",
   "empty": {
     "boardTitle": "Tu tablero está vacío",

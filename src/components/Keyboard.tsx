@@ -221,7 +221,7 @@ function Help() {
 export function KeyboardLayer() {
   const router = useRouter();
   const help = useHelp((s) => s.open);
-  const overlay = useUi((s) => s.picker !== null || s.detailId !== null || s.starFor !== null) || help;
+  const overlay = useUi((s) => s.picker !== null || s.detail !== null || s.starFor !== null) || help;
 
   // Remembers the last thing focused on the page itself: an opening window takes the focus before we can ask.
   const lastFocus = useRef<{ el: HTMLElement; uid?: string } | null>(null);
@@ -273,6 +273,14 @@ export function KeyboardLayer() {
         return;
       }
 
+      if (e.key === "Escape" && dialog && !helpOpen) {
+        e.preventDefault();
+        if (ui.starFor) useUi.setState({ starFor: null });
+        else if (ui.picker) ui.closePicker();
+        else if (ui.detail) ui.closeDetail();
+        return;
+      }
+
       const typing = target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
       if (typing) {
         if (e.key === "Escape" && !dialog) target.blur();
@@ -314,12 +322,12 @@ export function KeyboardLayer() {
       if (ui.picker) return;
 
       // ----- card sheet
-      if (ui.detailId !== null) {
+      if (ui.detail) {
         if (e.shiftKey && ADD_ZONE[key]) {
           done();
           const zone = ADD_ZONE[key];
-          const err = useBoard.getState().add(zone, ui.detailId);
-          ui.notify(err ?? getCard(ui.detailId).name + " → " + ZONE_NAME[zone], err ? "warn" : "ok");
+          const err = useBoard.getState().add(zone, ui.detail.id);
+          ui.notify(err ?? getCard(ui.detail.id).name + " → " + ZONE_NAME[zone], err ? "warn" : "ok");
         }
         return;
       }

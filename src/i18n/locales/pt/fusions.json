@@ -25,7 +25,7 @@
     "change": "Trocar alvo",
     "find": "◎ Buscar alvo"
   },
-  "played": "Fusão jogada: materiais removidos, resultado no tabuleiro.",
+  "played": "Tabuleiro atualizado.",
   "undo": "Desfazer",
   "empty": {
     "boardTitle": "Seu tabuleiro está vazio",

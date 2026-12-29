@@ -21,6 +21,7 @@ export interface Card {
 export interface BoardCard {
   uid: string;
   cardId: number;
+  equipBonus?: number;
   /** Guardian star chosen when the monster was put on a field (FIELD or ENEMY FIELD). */
   star?: string;
 }

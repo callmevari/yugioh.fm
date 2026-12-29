@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { getCard, isMonster, searchCards } from "@/lib/cards";
-import { FUSION_COUNT, fuse, partnersOf } from "@/lib/fusions";
+import { FUSION_COUNT, canEquip, fuse, partnersOf } from "@/lib/fusions";
+import { equipBonus, fieldStats } from "@/lib/rules";
 import { tr, useLocale } from "@/i18n";
 import { cx } from "@/lib/hooks";
 import { useUi } from "@/lib/store";
@@ -47,8 +48,20 @@ export function Lab() {
   const openPicker = useUi((s) => s.openPicker);
   const openDetail = useUi((s) => s.openDetail);
 
-  const resultId = a !== null && b !== null ? fuse(a, b) : undefined;
+  let resultId: number | undefined;
+  let bonus = 0;
+  if (a !== null && b !== null) {
+    resultId = fuse(a, b);
+    if (resultId === undefined && canEquip(a, b)) {
+      resultId = b;
+      bonus = equipBonus(a);
+    } else if (resultId === undefined && canEquip(b, a)) {
+      resultId = a;
+      bonus = equipBonus(b);
+    }
+  }
   const result = resultId !== undefined ? getCard(resultId) : null;
+  const stats = result ? fieldStats(result, 0, bonus) : undefined;
   const focus = a ?? b;
 
   const partners = useMemo(() => {
@@ -84,7 +97,7 @@ export function Lab() {
             <p className="mb-2 text-center text-[10px] font-semibold uppercase tracking-[0.16em] text-gold">{tr("lab.result")}</p>
             {result ? (
               <button key={result.id} onClick={() => openDetail(result.id)} className="block w-full animate-pop rounded-xl shadow-[0_0_60px_-12px_rgb(240_200_105/0.45)] ring-1 ring-gold/60 transition-transform duration-200 hover:-translate-y-1">
-                <CardFace card={result} />
+                <CardFace card={result} stats={stats} />
               </button>
             ) : (
               <div className={cx("grid aspect-[5/7] w-full place-items-center rounded-xl border border-line px-3 text-center text-xs", a !== null && b !== null ? "text-fg/80" : "text-faint")}>
@@ -93,11 +106,12 @@ export function Lab() {
             )}
           </div>
         </div>
-        {result && isMonster(result) && (
+        {result && stats && isMonster(result) && (
           <p className="mt-6 animate-rise text-center font-mono text-sm tnum">
             <span className="font-sans font-medium text-fg">{result.name}</span>
-            <span className="text-faint">  ·  ATK </span><span className="font-semibold text-gold">{result.atk}</span>
-            <span className="text-faint">  DEF </span><span className="font-semibold">{result.def}</span>
+            <span className="text-faint">  ·  ATK </span><span className="font-semibold text-gold">{stats.atk}</span>
+            <span className="text-faint">  DEF </span><span className="font-semibold">{stats.def}</span>
+            {bonus > 0 && <span className="ml-2 text-up">{tr("equips.applied", { bonus })}</span>}
           </p>
         )}
         {(a !== null || b !== null) && (
