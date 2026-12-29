@@ -1,0 +1,36 @@
+{
+  "title": "Fusion board",
+  "subtitle": "Build your hand and your field. Fusions are calculated instantly from the game's original table.",
+  "limits": {
+    "label": "Game limits (5/5)",
+    "title": "Original game limits: 5 cards in hand and 5 monsters on the field. Turn it off to analyse more cards at once."
+  },
+  "randomHand": {
+    "label": "Random hand",
+    "title": "Replaces your hand with 5 random monsters that have at least one fusion"
+  },
+  "clearAll": "Clear all",
+  "help": {
+    "before": "Double-click a card in HAND to play it to the board; you can also drag it or use its controls. Shortcut:",
+    "after": "adds to HAND. Equips, magics, traps and rituals go in the MAGIC & TRAP row, below your monsters; here they are shown face up. Original rule: a monster on the field only fuses with cards played from the hand. The ENEMY FIELD is optional and only feeds the terrain, support and battle analysis.",
+    "keys": "Press ? to see every keyboard shortcut."
+  },
+  "tabs": {
+    "aria": "Analysis panels",
+    "fusions": "Fusions · {count}",
+    "support": "Support · {count}",
+    "battle": "Battle",
+    "battleCount": "Battle · {count}"
+  },
+  "target": {
+    "label": "Target",
+    "remove": "Remove",
+    "removeTitle": "Remove target",
+    "notFusable": "This card cannot be obtained by fusion.",
+    "hitsOne": "{count} combination available with your board · {total} recipes in total.",
+    "hitsMany": "{count} combinations available with your board · {total} recipes in total.",
+    "none": "Your board can't fuse it yet · {total} recipes in total.",
+    "missingOne": "You're one card short",
+    "more": "and {count} more options — open the card to see every recipe."
+  }
+}

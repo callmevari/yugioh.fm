@@ -1,0 +1,15 @@
+{
+  "aria": "Elegir estrella guardiana",
+  "subtitle": "· estrella guardiana",
+  "faceDownName": "la carta boca abajo",
+  "titleKnown": "¿Con qué estrella está {name}?",
+  "titleHidden": "¿Qué estrella muestra la carta boca abajo?",
+  "helpKnown": "Se elige al invocar el monstruo. Con la tuya y la del rival se calcula quién gana el combate.",
+  "helpHidden": "No sabés qué monstruo es, pero su estrella alcanza para saber cuáles de tus cartas tienen ventaja.",
+  "beats": "▲ vence a",
+  "loses": "▼ pierde con",
+  "vsRival": "vs rival:",
+  "vsField": "vs tu campo:",
+  "clear": "Quitar elección",
+  "later": "Decidir después"
+}

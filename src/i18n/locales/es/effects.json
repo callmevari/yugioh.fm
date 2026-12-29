@@ -1,0 +1,40 @@
+{
+  "destroyType": "Destruye todos los monstruos de tipo {type} del rival.",
+  "trap": {
+    "summary": "Destruye al monstruo rival que ataque con ATK de {limit} o menos.",
+    "note": "Se activa sola cuando el rival ataca. Si hay varias trampas válidas, salta la de menor límite que alcance."
+  },
+  "heal": "Recuperás {n} LP.",
+  "burn": "Quita {n} LP al rival.",
+  "equip": {
+    "summary": "+{bonus} de ATK y DEF, permanente, al monstruo equipado.",
+    "note": "Solo funciona con los monstruos de su tabla de compatibilidad. Sobre un monstruo incompatible el equip se descarta sin efecto."
+  },
+  "terrain": {
+    "summary": "Cambia el terreno a {terrain} para ambos jugadores: +500 a {up}.",
+    "summaryDown": "Cambia el terreno a {terrain} para ambos jugadores: +500 a {up}; −500 a {down}.",
+    "note": "Reemplaza el terreno anterior y dura hasta que otro lo reemplace. Se acumula con equips y estrellas guardianas."
+  },
+  "ritual": {
+    "summary": "Sacrifica tres monstruos concretos de tu campo para invocar a {result}.",
+    "note": "Los tres deben estar en tu campo (pueden estar boca abajo). Si falta alguno, el ritual se consume sin invocar."
+  },
+  "card": {
+    "320": "Pasa a posición de ataque a un monstruo rival que esté en defensa.",
+    "336": "Destruye todos los monstruos del campo: los tuyos y los del rival.",
+    "337": "Destruye todos los monstruos del rival.",
+    "348": "Revela el campo del rival y sus monstruos no pueden atacar durante 3 turnos.",
+    "349": "Todos los monstruos del rival pierden 500 de ATK y DEF.",
+    "350": "Revela los monstruos boca abajo del rival.",
+    "655": "Anula las reducciones de ATK/DEF que pesan sobre tus monstruos (Spellbinding Circle, Shadow Spell).",
+    "661": "Destruye todos los monstruos del rival con ATK de 1500 o más.",
+    "669": "Todos los monstruos del rival pierden 1000 de ATK y DEF.",
+    "672": "Destruye todas las cartas mágicas y de trampa que el rival tenga en juego.",
+    "686": "Destruye a cualquier monstruo rival que ataque, sin importar su ATK.",
+    "687": "Si el rival usa una magia de daño directo (Sparks a Tremendous Fire), el daño se le devuelve.",
+    "688": "Si el rival usa una magia de recuperación de LP, la recuperación se convierte en daño.",
+    "689": "Si el rival usa un potenciador, el aumento se convierte en una reducción del mismo tamaño.",
+    "690": "Señuelo: no hace nada. Absorbe el ataque o la remoción de trampas del rival.",
+    "686note": "Solo salta si ninguna otra trampa tuya de menor límite alcanza al atacante."
+  }
+}

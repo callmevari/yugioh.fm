@@ -1,0 +1,39 @@
+{
+  "sub": {
+    "hand": "Cartas na sua mão",
+    "field": "Monstros no seu campo",
+    "enemy": "Monstros do rival · opcional",
+    "magic": "Equips, magias, armadilhas e rituais no seu campo · à vista"
+  },
+  "playTitle": "Clique duplo: jogar em {zone}",
+  "terrainDelta": "Terreno ativo: {sign}500 ATK/DEF",
+  "terrainUsed": "Terreno {name} ativo · a carta foi usada",
+  "useTerrain": "Usar terreno",
+  "useTerrainTitle": "Usar a carta: o terreno passa a {name} e a carta sai do tabuleiro",
+  "star": {
+    "title": "Estrela guardiã: {star} · toque para trocar",
+    "pick": "Escolher estrela guardiã",
+    "aria": "Estrela guardiã {star}, trocar"
+  },
+  "moveTo": "Mover para {zone}",
+  "duplicate": "Duplicar",
+  "remove": "Remover",
+  "hidden": {
+    "title": "Carta virada para baixo · toque para indicar sua estrela guardiã",
+    "name": "Virada para baixo",
+    "unknown": "Desconhecida",
+    "revealTitle": "Revelar: indicar qual monstro era",
+    "revealPicker": "Revelar carta virada para baixo",
+    "add": "+ Virada",
+    "addTitle": "Adiciona uma carta inimiga virada para baixo: você não sabe qual é, mas pode indicar sua estrela guardiã"
+  },
+  "addTo": "Adicionar a {zone}",
+  "hint": {
+    "hand": "você pode repetir cartas",
+    "magic": "equips, magias, armadilhas e rituais",
+    "monsters": "só monstros"
+  },
+  "clear": "Esvaziar",
+  "add": "+ Adicionar",
+  "addCardAria": "Adicionar carta a {zone}"
+}

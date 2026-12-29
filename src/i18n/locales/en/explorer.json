@@ -1,0 +1,19 @@
+{
+  "title": "Cards",
+  "subtitle": "All {count} cards in the game, most powerful first.",
+  "results": "{n} results",
+  "searchAria": "Search cards",
+  "category": "Category",
+  "allCards": "All cards",
+  "monsters": "Monsters",
+  "monsterType": "Monster type",
+  "anyType": "Any type",
+  "star": "Guardian star",
+  "anyStar": "Any star",
+  "sortName": "Name",
+  "descending": "Descending",
+  "ascending": "Ascending",
+  "clear": "Clear filters",
+  "emptyTitle": "No results",
+  "emptyBody": "No cards match the current search and filters."
+}

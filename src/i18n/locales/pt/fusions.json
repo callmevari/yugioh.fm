@@ -1,0 +1,47 @@
+{
+  "title": "Fusões possíveis",
+  "best": "Melhor:",
+  "onTerrain": "em {terrain}",
+  "sort": {
+    "label": "Ordenar por",
+    "atkTitle": "Maior ATK primeiro",
+    "defTitle": "Maior DEF primeiro"
+  },
+  "source": {
+    "label": "Origem",
+    "all": "Todas · {count}"
+  },
+  "chains": {
+    "label": "Cadeias",
+    "title": "Inclui fusões em cadeia: o resultado se funde com a próxima carta da mão (até 5 cartas da mão)"
+  },
+  "unique": {
+    "label": "Um resultado por carta",
+    "title": "Mostra só a melhor forma de chegar a cada resultado"
+  },
+  "target": {
+    "pickTitle": "Escolher carta alvo",
+    "pickHint": "o que você quer conseguir",
+    "change": "Trocar alvo",
+    "find": "◎ Buscar alvo"
+  },
+  "played": "Fusão jogada: materiais removidos, resultado no tabuleiro.",
+  "undo": "Desfazer",
+  "empty": {
+    "boardTitle": "Seu tabuleiro está vazio",
+    "boardBody": "Adicione cartas à HAND ou ao FIELD para descobrir todas as fusões possíveis.",
+    "noneTitle": "Sem fusões",
+    "source": {
+      "all": "Tente adicionar mais cartas: as fusões aparecem aqui na hora.",
+      "hand": "Nenhuma fusão usando só cartas da mão.",
+      "mixed": "Nenhuma carta da mão se funde com um monstro do campo."
+    }
+  },
+  "showMore": "Mostrar mais ({count})",
+  "chain": "Cadeia ×{count}",
+  "fuse": "Fundir",
+  "fuseTitle": "Joga esta fusão: remove os materiais e coloca o resultado no seu FIELD",
+  "result": "Resultado",
+  "terrainTitle": "Modificador do terreno ativo ao entrar no campo",
+  "steps": "Passos:"
+}

@@ -1,0 +1,39 @@
+{
+  "sub": {
+    "hand": "Cartas en tu mano",
+    "field": "Monstruos en tu campo",
+    "enemy": "Monstruos del rival · opcional",
+    "magic": "Equips, magias, trampas y rituales en tu campo · a la vista"
+  },
+  "playTitle": "Doble clic: jugar a {zone}",
+  "terrainDelta": "Terreno activo: {sign}500 ATK/DEF",
+  "terrainUsed": "Terreno {name} activo · la carta se usó",
+  "useTerrain": "Usar terreno",
+  "useTerrainTitle": "Usar la carta: el terreno pasa a {name} y la carta sale del tablero",
+  "star": {
+    "title": "Estrella guardiana: {star} · tocá para cambiar",
+    "pick": "Elegir estrella guardiana",
+    "aria": "Estrella guardiana {star}, cambiar"
+  },
+  "moveTo": "Mover a {zone}",
+  "duplicate": "Duplicar",
+  "remove": "Quitar",
+  "hidden": {
+    "title": "Carta boca abajo · tocá para indicar su estrella guardiana",
+    "name": "Boca abajo",
+    "unknown": "Desconocida",
+    "revealTitle": "Revelar: indicar qué monstruo era",
+    "revealPicker": "Revelar carta boca abajo",
+    "add": "+ Boca abajo",
+    "addTitle": "Agrega una carta enemiga boca abajo: no sabés cuál es, pero podés indicar su estrella guardiana"
+  },
+  "addTo": "Agregar a {zone}",
+  "hint": {
+    "hand": "podés repetir cartas",
+    "magic": "equips, magias, trampas y rituales",
+    "monsters": "solo monstruos"
+  },
+  "clear": "Vaciar",
+  "add": "+ Agregar",
+  "addCardAria": "Agregar carta a {zone}"
+}

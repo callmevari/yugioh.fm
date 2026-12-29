@@ -1,0 +1,15 @@
+{
+  "aria": "Escolher estrela guardiã",
+  "subtitle": "· estrela guardiã",
+  "faceDownName": "a carta virada para baixo",
+  "titleKnown": "Com qual estrela está {name}?",
+  "titleHidden": "Qual estrela a carta virada para baixo mostra?",
+  "helpKnown": "É escolhida ao invocar o monstro. Com a sua e a do rival se calcula quem vence o combate.",
+  "helpHidden": "Você não sabe qual é o monstro, mas a estrela dele basta para saber quais das suas cartas têm vantagem.",
+  "beats": "▲ vence",
+  "loses": "▼ perde para",
+  "vsRival": "vs rival:",
+  "vsField": "vs seu campo:",
+  "clear": "Remover escolha",
+  "later": "Decidir depois"
+}

@@ -1,0 +1,14 @@
+{
+  "showMore": "Show more ({n})",
+  "searchPlaceholder": "Search by name, #number or password…",
+  "sortBy": "Sort by",
+  "yes": "Yes",
+  "no": "No",
+  "cardOf": "{type} card",
+  "starEdge": {
+    "riskSure": "Star disadvantage · {detail}",
+    "riskMaybe": "Possible star disadvantage · {detail}",
+    "edgeSure": "Star advantage · {detail}",
+    "edgeMaybe": "Possible star advantage · {detail}"
+  }
+}

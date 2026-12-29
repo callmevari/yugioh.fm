@@ -1,0 +1,43 @@
+{
+  "stars": {
+    "title": "Estrellas guardianas",
+    "hint": "Al invocar elegís una de las dos. La estrella con ventaja suma 500 en el combate. Ver ciclos completos.",
+    "beats": "Vence a {star}",
+    "loses": "Pierde con {star}",
+    "vsEnemy": "Contra el ENEMY FIELD — tu estrella frente a cada una de las suyas:"
+  },
+  "terrain": {
+    "title": "Terrenos",
+    "hint": "El terreno suma o resta 500 de ATK y DEF según el tipo del monstruo. Ver tabla completa.",
+    "none": "Ningún terreno modifica a los monstruos de tipo {type}.",
+    "tally": "Vos ▲{up} ▼{down} · Rival ▲{enemyUp} ▼{enemyDown}",
+    "remove": "Quitar del tablero",
+    "simulate": "Simular en tablero"
+  },
+  "rituals": {
+    "title": "Rituales",
+    "summonedWith": "Se invoca con {card}.",
+    "sacrificeFor": "Sacrificio de {ritual} → {result}."
+  },
+  "effect": {
+    "title": "Efecto · {category}",
+    "hint": "Efectos reales de Forbidden Memories, tomados del código del juego. Ver todas las cartas de apoyo."
+  },
+  "onBoard": "En tu tablero",
+  "equip": {
+    "empty": "Agregá monstruos a HAND o FIELD para ver cuáles pueden usar este equip.",
+    "notCompatible": "No compatible",
+    "compatTitle": "Compatibilidad · {n} de {total} monstruos",
+    "perCard": "La compatibilidad es carta por carta: mirá la pestaña Equips para la lista exacta."
+  },
+  "sacrifices": {
+    "title": "Sacrificios",
+    "onField": "en tu FIELD",
+    "missing": "falta en FIELD",
+    "summons": "Invoca a {card}."
+  },
+  "hits": {
+    "empty": "Cargá el ENEMY FIELD en el tablero para ver a qué monstruos afecta."
+  },
+  "allSupport": "Ver todas las cartas de apoyo"
+}

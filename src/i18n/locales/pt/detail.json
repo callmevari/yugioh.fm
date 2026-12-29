@@ -1,0 +1,30 @@
+{
+  "close": "Fechar",
+  "closeTitle": "Fechar (esc)",
+  "facts": {
+    "type": "Tipo",
+    "attribute": "Atributo",
+    "level": "Nível",
+    "password": "Password",
+    "cost": "Custo em starchips",
+    "notBuyable": "Não comprável"
+  },
+  "setTarget": "Definir como alvo",
+  "targetSet": "Alvo: {name}",
+  "section": "Seção",
+  "tabs": {
+    "recipes": "Obtida com · {n}",
+    "partners": "Funde com · {n}",
+    "equips": "Equips · {n}",
+    "compatible": "Compatíveis · {n}",
+    "incompatible": "Não compatíveis · {n}"
+  },
+  "compatibility": "Compatibilidade",
+  "canUse": "✓ Pode usar",
+  "cannotUse": "× Não pode",
+  "empty": {
+    "recipes": "Nenhuma fusão produz esta carta.",
+    "partners": "Esta carta não participa de nenhuma fusão.",
+    "equips": "Sem equips compatíveis."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "destroyType": "Destrói todos os monstros do tipo {type} do oponente.",
+  "trap": {
+    "summary": "Destrói o monstro do oponente que atacar com ATK de {limit} ou menos.",
+    "note": "Ativa sozinha quando o oponente ataca. Se houver várias armadilhas válidas, dispara a de menor limite que alcance."
+  },
+  "heal": "Você recupera {n} LP.",
+  "burn": "Tira {n} LP do oponente.",
+  "equip": {
+    "summary": "+{bonus} de ATK e DEF, permanente, para o monstro equipado.",
+    "note": "Só funciona com os monstros da sua tabela de compatibilidade. Em um monstro incompatível o equip é descartado sem efeito."
+  },
+  "terrain": {
+    "summary": "Muda o terreno para {terrain} para os dois jogadores: +500 para {up}.",
+    "summaryDown": "Muda o terreno para {terrain} para os dois jogadores: +500 para {up}; −500 para {down}.",
+    "note": "Substitui o terreno anterior e dura até que outro o substitua. Acumula com equips e estrelas guardiãs."
+  },
+  "ritual": {
+    "summary": "Sacrifica três monstros específicos do seu campo para invocar {result}.",
+    "note": "Os três devem estar no seu campo (podem estar virados para baixo). Se faltar algum, o ritual é consumido sem invocar."
+  },
+  "card": {
+    "320": "Passa para a posição de ataque um monstro do oponente que esteja em defesa.",
+    "336": "Destrói todos os monstros do campo: os seus e os do oponente.",
+    "337": "Destrói todos os monstros do oponente.",
+    "348": "Revela o campo do oponente e os monstros dele não podem atacar por 3 turnos.",
+    "349": "Todos os monstros do oponente perdem 500 de ATK e DEF.",
+    "350": "Revela os monstros virados para baixo do oponente.",
+    "655": "Anula as reduções de ATK/DEF que pesam sobre os seus monstros (Spellbinding Circle, Shadow Spell).",
+    "661": "Destrói todos os monstros do oponente com ATK de 1500 ou mais.",
+    "669": "Todos os monstros do oponente perdem 1000 de ATK e DEF.",
+    "672": "Destrói todas as cartas mágicas e de armadilha que o oponente tiver em jogo.",
+    "686": "Destrói qualquer monstro do oponente que atacar, não importa o ATK.",
+    "687": "Se o oponente usar uma magia de dano direto (Sparks a Tremendous Fire), o dano volta para ele.",
+    "688": "Se o oponente usar uma magia de recuperação de LP, a recuperação vira dano.",
+    "689": "Se o oponente usar um potencializador, o aumento vira uma redução do mesmo tamanho.",
+    "690": "Isca: não faz nada. Absorve o ataque ou a remoção de armadilhas do oponente.",
+    "686note": "Só dispara se nenhuma outra armadilha sua de menor limite alcançar o atacante."
+  }
+}

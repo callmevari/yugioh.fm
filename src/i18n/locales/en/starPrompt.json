@@ -1,0 +1,15 @@
+{
+  "aria": "Choose guardian star",
+  "subtitle": "· guardian star",
+  "faceDownName": "the face-down card",
+  "titleKnown": "Which star is {name} using?",
+  "titleHidden": "Which star does the face-down card show?",
+  "helpKnown": "It is chosen when the monster is summoned. Yours and your opponent's decide who wins the battle.",
+  "helpHidden": "You don't know which monster it is, but its star is enough to tell which of your cards have the advantage.",
+  "beats": "▲ beats",
+  "loses": "▼ loses to",
+  "vsRival": "vs opponent:",
+  "vsField": "vs your field:",
+  "clear": "Clear choice",
+  "later": "Decide later"
+}

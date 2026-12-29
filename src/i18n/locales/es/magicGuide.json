@@ -1,0 +1,23 @@
+{
+  "search": {
+    "placeholder": "Buscar entre las 101 cartas de apoyo…",
+    "label": "Buscar cartas de apoyo"
+  },
+  "categories": "Categorías",
+  "empty": {
+    "title": "Sin resultados",
+    "text": "Ninguna carta de apoyo coincide con la búsqueda."
+  },
+  "equipDetail": "+{bonus} · {count} monstruos",
+  "intro": {
+    "equip": "Se juegan sobre un monstruo propio y le suman ATK y DEF de forma permanente. Cada equip solo sirve para una lista fija de monstruos; sobre uno incompatible se pierde.",
+    "terrain": "Cambian el terreno para los dos jugadores. Cada terreno potencia algunos tipos y debilita otros.",
+    "destroy": "Eliminan monstruos del campo según su tipo o su ATK.",
+    "weaken": "Bajan el ATK y DEF de los monstruos del rival, o anulan esas reducciones.",
+    "control": "Cambian posiciones, revelan cartas o frenan los ataques del rival.",
+    "heal": "Suben tus puntos de vida.",
+    "damage": "Bajan directamente los puntos de vida del rival.",
+    "trap": "Se colocan boca abajo y se activan solas con la acción del rival.",
+    "ritual": "Sacrifican tres monstruos concretos de tu campo para invocar un monstruo que no se consigue de otra forma."
+  }
+}

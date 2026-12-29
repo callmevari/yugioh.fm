@@ -1,0 +1,20 @@
+{
+  "title": "TERRENO",
+  "active": "Activo: {name} · {desc}",
+  "normal": "Campo normal · tocá un terreno para simularlo",
+  "reset": "Volver a normal",
+  "hint": "Cada terreno da +500 o −500 de ATK y DEF según el tipo del monstruo, y afecta a los dos jugadores. Ver tabla completa.",
+  "inHandTitle": "Tenés esta carta en HAND",
+  "you": "Vos",
+  "rival": "Rival",
+  "raises": "sube 500 a",
+  "lowers": "y baja 500 a",
+  "bothFields": "Vale para los dos campos.",
+  "affected": {
+    "field": "Tu campo",
+    "hand": "Tu mano, al jugarlos",
+    "enemy": "Campo enemigo"
+  },
+  "noChange": "Ningún monstruo cambia.",
+  "noMonsters": "Sin monstruos."
+}

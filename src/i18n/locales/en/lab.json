@@ -1,0 +1,21 @@
+{
+  "title": "Lab",
+  "subtitle": "Pick two cards to see what they make. Exact results from {count} original fusions.",
+  "pickCard": "Choose card",
+  "changeCard": "Change card",
+  "remove": "Remove",
+  "first": "First card",
+  "second": "Second card",
+  "cardA": "Card A",
+  "cardB": "Card B",
+  "result": "Result",
+  "noFusion": "These cards don't fuse",
+  "swap": "Swap",
+  "reset": "Reset",
+  "fusesWith": "Everything that fuses with {card}",
+  "filter": "Filter…",
+  "filterAria": "Filter fusions",
+  "emptyTitle": "No fusions",
+  "emptyFiltered": "No results for that filter.",
+  "emptyNone": "This card is not part of any fusion."
+}

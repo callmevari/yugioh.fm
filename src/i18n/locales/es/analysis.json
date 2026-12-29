@@ -1,0 +1,23 @@
+{
+  "verdict": {
+    "none": "Sin efecto",
+    "bothMoreYou": "Ambos · más a vos",
+    "bothMoreEnemy": "Ambos · más al enemigo",
+    "both": "Favorece a ambos",
+    "helpsYouHurtsEnemy": "Te favorece y lo perjudica",
+    "helpsYou": "Te favorece",
+    "helpsEnemyHurtsYou": "Lo favorece y te perjudica",
+    "helpsEnemy": "Favorece al enemigo",
+    "hurtsBoth": "Perjudica a ambos",
+    "hurtsYou": "Te perjudica",
+    "hurtsEnemy": "Perjudica al enemigo",
+    "even": "Efecto parejo"
+  },
+  "edge": {
+    "plus": "{star}: +500 contra {list}",
+    "minus": "{star}: −500 contra {list}",
+    "vs": "{name} ({star})",
+    "vsUnsure": "{name} ({star}, si usa esa estrella)"
+  },
+  "faceDown": "carta boca abajo"
+}

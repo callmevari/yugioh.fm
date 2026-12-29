@@ -1,0 +1,36 @@
+{
+  "empty": {
+    "title": "One side of the duel is missing",
+    "body": "Add at least one monster to your FIELD and one to the ENEMY FIELD to compare ATK, DEF and guardian stars."
+  },
+  "hint": "The star with the advantage adds 500 to the battle comparison. See the full cycles.",
+  "intro": "Set each monster's star (chip on the card). With both chosen the result is calculated; if one is missing, the grid shows every combination.",
+  "vsAtk": "vs its ATK",
+  "vsDef": "vs its DEF",
+  "bonus": {
+    "you": "+500 for you",
+    "rival": "+500 for the opponent",
+    "none": "no bonus"
+  },
+  "outcome": {
+    "atkVsAtk": "ATK vs ATK",
+    "win": "You win",
+    "lose": "You lose",
+    "tie": "Tie",
+    "attackDef": "You attack its DEF",
+    "destroy": "You destroy it",
+    "blocked": "Doesn't get through",
+    "noEffect": "No effect",
+    "attacksDef": "It attacks your DEF",
+    "hold": "You hold",
+    "destroyed": "It destroys you"
+  },
+  "pickStarOf": "Choose star for {name}",
+  "grid": "Your star ↓ · theirs →",
+  "best": "Best",
+  "hidden": {
+    "name": "Face-down card",
+    "pick": "Choose its star",
+    "note": "ATK and DEF unknown: only the guardian star can be compared."
+  }
+}

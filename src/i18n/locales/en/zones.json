@@ -1,0 +1,39 @@
+{
+  "sub": {
+    "hand": "Cards in your hand",
+    "field": "Monsters on your field",
+    "enemy": "Opponent's monsters · optional",
+    "magic": "Equips, magics, traps and rituals on your field · face up"
+  },
+  "playTitle": "Double-click: play to {zone}",
+  "terrainDelta": "Active terrain: {sign}500 ATK/DEF",
+  "terrainUsed": "{name} terrain active · the card was used",
+  "useTerrain": "Use terrain",
+  "useTerrainTitle": "Use the card: the terrain becomes {name} and the card leaves the board",
+  "star": {
+    "title": "Guardian star: {star} · tap to change",
+    "pick": "Choose guardian star",
+    "aria": "Guardian star {star}, change"
+  },
+  "moveTo": "Move to {zone}",
+  "duplicate": "Duplicate",
+  "remove": "Remove",
+  "hidden": {
+    "title": "Face-down card · tap to set its guardian star",
+    "name": "Face down",
+    "unknown": "Unknown",
+    "revealTitle": "Reveal: set which monster it was",
+    "revealPicker": "Reveal face-down card",
+    "add": "+ Face down",
+    "addTitle": "Adds a face-down enemy card: you don't know which one it is, but you can set its guardian star"
+  },
+  "addTo": "Add to {zone}",
+  "hint": {
+    "hand": "you can repeat cards",
+    "magic": "equips, magics, traps and rituals",
+    "monsters": "monsters only"
+  },
+  "clear": "Clear",
+  "add": "+ Add",
+  "addCardAria": "Add card to {zone}"
+}

@@ -1,0 +1,9 @@
+{
+  "nav": {
+    "board": "Board",
+    "cards": "Cards",
+    "lab": "Lab",
+    "mechanics": "Mechanics"
+  },
+  "language": "Language"
+}

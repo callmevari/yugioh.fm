@@ -1,0 +1,21 @@
+{
+  "title": "Laboratorio",
+  "subtitle": "Elegí dos cartas para ver qué producen. Resultados exactos sobre {count} fusiones originales.",
+  "pickCard": "Elegir carta",
+  "changeCard": "Cambiar carta",
+  "remove": "Quitar",
+  "first": "Primera carta",
+  "second": "Segunda carta",
+  "cardA": "Carta A",
+  "cardB": "Carta B",
+  "result": "Resultado",
+  "noFusion": "Estas cartas no se fusionan",
+  "swap": "Intercambiar",
+  "reset": "Reiniciar",
+  "fusesWith": "Todo lo que fusiona con {card}",
+  "filter": "Filtrar…",
+  "filterAria": "Filtrar fusiones",
+  "emptyTitle": "Sin fusiones",
+  "emptyFiltered": "Ningún resultado para ese filtro.",
+  "emptyNone": "Esta carta no participa en ninguna fusión."
+}

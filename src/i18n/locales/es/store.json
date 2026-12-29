@@ -1,0 +1,8 @@
+{
+  "zoneFull": "{zone} está completo ({limit})",
+  "monstersOnly": "Solo los monstruos ocupan el {zone}: las magias van en la fila {magic}",
+  "magicRowOnly": "La fila {magic} es para equips, magias, trampas y rituales",
+  "revealMonstersOnly": "Solo los monstruos ocupan el {zone}",
+  "cardsGone": "Esas cartas ya no están en el tablero",
+  "fieldFullForFusion": "{zone} está completo ({limit}): liberá un lugar para jugar la fusión"
+}

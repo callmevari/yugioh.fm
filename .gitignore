@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# card pictures supplied locally (not part of the project)
+/public/cards/*
+!/public/cards/README.md
+
+# game logo supplied by the user (not ours to redistribute in the repo)
+/public/brand/

@@ -1,0 +1,20 @@
+{
+  "title": "TERRAIN",
+  "active": "Active: {name} · {desc}",
+  "normal": "Normal field · tap a terrain to simulate it",
+  "reset": "Back to normal",
+  "hint": "Each terrain gives +500 or −500 ATK and DEF depending on the monster's type, and affects both players. See the full table.",
+  "inHandTitle": "You have this card in HAND",
+  "you": "You",
+  "rival": "Opponent",
+  "raises": "gives +500 to",
+  "lowers": "and −500 to",
+  "bothFields": "It applies to both fields.",
+  "affected": {
+    "field": "Your field",
+    "hand": "Your hand, once played",
+    "enemy": "Enemy field"
+  },
+  "noChange": "No monster changes.",
+  "noMonsters": "No monsters."
+}

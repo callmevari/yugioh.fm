@@ -1,0 +1,54 @@
+{
+  "title": "Atalhos de teclado",
+  "open": "Atalhos de teclado",
+  "close": "Fechar",
+  "hint": "Tab e Shift+Tab também percorrem todos os botões.",
+  "group": {
+    "general": "Geral",
+    "board": "Tabuleiro",
+    "card": "Carta em foco",
+    "star": "Escolher estrela guardiã",
+    "detail": "Ficha da carta",
+    "picker": "Busca de cartas"
+  },
+  "general": {
+    "help": "Abrir ou fechar esta ajuda",
+    "pages": "Ir para Tabuleiro, Cartas, Laboratório, Mecânicas",
+    "language": "Trocar idioma",
+    "search": "Buscar (no tabuleiro: adicionar à HAND)",
+    "arrows": "Mover entre as cartas",
+    "escape": "Fechar a janela ou sair da busca"
+  },
+  "board": {
+    "add": "Adicionar carta a HAND, FIELD, MAGIC & TRAP, ENEMY",
+    "addHidden": "Adicionar carta inimiga virada para baixo",
+    "fuse": "Jogar a fusão número 1 a 9 da lista",
+    "fuseRow": "Jogar a fusão em foco",
+    "undo": "Desfazer a última fusão",
+    "panel": "Trocar painel: Fusões, Apoio, Batalha",
+    "terrain": "Trocar terreno (Shift: para trás)"
+  },
+  "card": {
+    "play": "HAND: jogar a carta. Outras zonas: abrir a ficha",
+    "info": "Abrir a ficha da carta",
+    "move": "Mover entre HAND e o tabuleiro",
+    "star": "Escolher estrela guardiã",
+    "duplicate": "Duplicar",
+    "terrain": "Usar a carta de terreno",
+    "reveal": "Revelar carta virada para baixo",
+    "remove": "Remover do tabuleiro"
+  },
+  "star": {
+    "pick": "Escolher a estrela com esse número",
+    "move": "Mover entre as estrelas, Enter para escolher",
+    "clear": "Remover a escolha",
+    "later": "Decidir depois"
+  },
+  "detail": {
+    "add": "Adicionar esta carta a HAND, FIELD, MAGIC & TRAP, ENEMY"
+  },
+  "picker": {
+    "move": "Mover pela lista",
+    "pick": "Escolher carta"
+  }
+}

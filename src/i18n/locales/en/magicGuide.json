@@ -1,0 +1,23 @@
+{
+  "search": {
+    "placeholder": "Search the 101 support cards…",
+    "label": "Search support cards"
+  },
+  "categories": "Categories",
+  "empty": {
+    "title": "No results",
+    "text": "No support card matches the search."
+  },
+  "equipDetail": "+{bonus} · {count} monsters",
+  "intro": {
+    "equip": "Played on one of your own monsters, they permanently add ATK and DEF. Each equip only works on a fixed list of monsters; on an incompatible one it is wasted.",
+    "terrain": "They change the terrain for both players. Each terrain powers up some types and weakens others.",
+    "destroy": "They remove monsters from the field based on their type or ATK.",
+    "weaken": "They lower the ATK and DEF of the opponent's monsters, or cancel those reductions.",
+    "control": "They change positions, reveal cards or stop the opponent's attacks.",
+    "heal": "They raise your life points.",
+    "damage": "They directly lower the opponent's life points.",
+    "trap": "They are set face-down and trigger on their own in response to the opponent's action.",
+    "ritual": "They sacrifice three specific monsters on your field to summon a monster that cannot be obtained any other way."
+  }
+}

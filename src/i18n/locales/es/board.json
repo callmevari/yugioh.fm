@@ -1,0 +1,36 @@
+{
+  "title": "Tablero de fusiones",
+  "subtitle": "Armá tu mano y tu campo. Las fusiones se calculan al instante con la tabla original del juego.",
+  "limits": {
+    "label": "Límites del juego (5/5)",
+    "title": "Límites del juego original: 5 cartas en mano y 5 monstruos en campo. Desactivalo para analizar más cartas a la vez."
+  },
+  "randomHand": {
+    "label": "Mano al azar",
+    "title": "Reemplaza la mano por 5 monstruos al azar con al menos una fusión"
+  },
+  "clearAll": "Vaciar todo",
+  "help": {
+    "before": "Doble clic en una carta de HAND la juega al tablero; también podés arrastrarla o usar sus controles. Atajo:",
+    "after": "agrega a HAND. Los equips, magias, trampas y rituales van en la fila MAGIC & TRAP, debajo de tus monstruos; acá se muestran a la vista. Regla original: un monstruo del campo solo se fusiona con cartas jugadas desde la mano. El ENEMY FIELD es opcional y solo alimenta el análisis de terreno, apoyo y batalla.",
+    "keys": "Pulsá ? para ver todos los atajos de teclado."
+  },
+  "tabs": {
+    "aria": "Paneles de análisis",
+    "fusions": "Fusiones · {count}",
+    "support": "Apoyo · {count}",
+    "battle": "Batalla",
+    "battleCount": "Batalla · {count}"
+  },
+  "target": {
+    "label": "Objetivo",
+    "remove": "Quitar",
+    "removeTitle": "Quitar objetivo",
+    "notFusable": "Esta carta no se puede obtener por fusión.",
+    "hitsOne": "{count} combinación disponible con tu tablero · {total} recetas en total.",
+    "hitsMany": "{count} combinaciones disponibles con tu tablero · {total} recetas en total.",
+    "none": "Tu tablero todavía no puede fusionarla · {total} recetas en total.",
+    "missingOne": "Te falta una carta",
+    "more": "y {count} opciones más — abrí la carta para ver todas las recetas."
+  }
+}

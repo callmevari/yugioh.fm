@@ -1,0 +1,36 @@
+{
+  "empty": {
+    "title": "Falta um lado do duelo",
+    "body": "Coloque pelo menos um monstro no seu FIELD e um no ENEMY FIELD para comparar ATK, DEF e estrelas guardiãs."
+  },
+  "hint": "A estrela com vantagem soma 500 à comparação do combate. Ver ciclos completos.",
+  "intro": "Indique a estrela de cada monstro (chip sobre a carta). Com as duas escolhidas o resultado é calculado; se faltar alguma, a grade mostra todas as combinações.",
+  "vsAtk": "vs o ATK dele",
+  "vsDef": "vs a DEF dele",
+  "bonus": {
+    "you": "+500 para você",
+    "rival": "+500 para o rival",
+    "none": "sem bônus"
+  },
+  "outcome": {
+    "atkVsAtk": "ATK vs ATK",
+    "win": "Você vence",
+    "lose": "Você perde",
+    "tie": "Empate",
+    "attackDef": "Você ataca a DEF dele",
+    "destroy": "Você o destrói",
+    "blocked": "Não passa",
+    "noEffect": "Sem efeito",
+    "attacksDef": "Ele ataca sua DEF",
+    "hold": "Você resiste",
+    "destroyed": "Ele destrói você"
+  },
+  "pickStarOf": "Escolher estrela de {name}",
+  "grid": "Sua estrela ↓ · a dele →",
+  "best": "Melhor",
+  "hidden": {
+    "name": "Carta virada para baixo",
+    "pick": "Escolher a estrela dela",
+    "note": "ATK e DEF desconhecidos: só é possível comparar a estrela guardiã."
+  }
+}

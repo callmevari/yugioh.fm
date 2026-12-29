@@ -1,0 +1,40 @@
+{
+  "destroyType": "Destroys all of the opponent's {type}-type monsters.",
+  "trap": {
+    "summary": "Destroys an attacking enemy monster with {limit} ATK or less.",
+    "note": "Triggers by itself when the opponent attacks. If several traps qualify, the one with the lowest limit that still reaches goes off."
+  },
+  "heal": "You recover {n} LP.",
+  "burn": "Takes {n} LP from the opponent.",
+  "equip": {
+    "summary": "+{bonus} ATK and DEF, permanently, to the equipped monster.",
+    "note": "Only works with the monsters in its compatibility table. On an incompatible monster the equip is discarded with no effect."
+  },
+  "terrain": {
+    "summary": "Changes the terrain to {terrain} for both players: +500 to {up}.",
+    "summaryDown": "Changes the terrain to {terrain} for both players: +500 to {up}; −500 to {down}.",
+    "note": "Replaces the previous terrain and lasts until another one replaces it. Stacks with equips and guardian stars."
+  },
+  "ritual": {
+    "summary": "Sacrifices three specific monsters on your field to summon {result}.",
+    "note": "All three must be on your field (they may be face down). If any is missing, the ritual is used up without summoning."
+  },
+  "card": {
+    "320": "Switches an enemy monster in defense to attack position.",
+    "336": "Destroys every monster on the field: yours and the opponent's.",
+    "337": "Destroys all of the opponent's monsters.",
+    "348": "Reveals the opponent's field and their monsters cannot attack for 3 turns.",
+    "349": "All of the opponent's monsters lose 500 ATK and DEF.",
+    "350": "Reveals the opponent's face-down monsters.",
+    "655": "Cancels the ATK/DEF reductions weighing on your monsters (Spellbinding Circle, Shadow Spell).",
+    "661": "Destroys all of the opponent's monsters with 1500 ATK or more.",
+    "669": "All of the opponent's monsters lose 1000 ATK and DEF.",
+    "672": "Destroys every magic and trap card the opponent has in play.",
+    "686": "Destroys any attacking enemy monster, whatever its ATK.",
+    "687": "If the opponent uses a direct damage magic (Sparks to Tremendous Fire), the damage is returned to them.",
+    "688": "If the opponent uses an LP recovery magic, the recovery turns into damage.",
+    "689": "If the opponent uses a power-up, the increase turns into a reduction of the same size.",
+    "690": "Decoy: does nothing. Absorbs the opponent's attack or trap removal.",
+    "686note": "Only goes off if none of your other traps with a lower limit reaches the attacker."
+  }
+}

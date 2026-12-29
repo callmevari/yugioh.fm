@@ -1,0 +1,54 @@
+{
+  "title": "Keyboard shortcuts",
+  "open": "Keyboard shortcuts",
+  "close": "Close",
+  "hint": "Tab and Shift+Tab also walk through every button.",
+  "group": {
+    "general": "General",
+    "board": "Board",
+    "card": "Focused card",
+    "star": "Choosing a guardian star",
+    "detail": "Card sheet",
+    "picker": "Card search"
+  },
+  "general": {
+    "help": "Open or close this help",
+    "pages": "Go to Board, Cards, Lab, Mechanics",
+    "language": "Change language",
+    "search": "Search (on the board: add to HAND)",
+    "arrows": "Move between cards",
+    "escape": "Close the window or leave the search box"
+  },
+  "board": {
+    "add": "Add a card to HAND, FIELD, MAGIC & TRAP, ENEMY",
+    "addHidden": "Add a face-down enemy card",
+    "fuse": "Play fusion number 1 to 9 from the list",
+    "fuseRow": "Play the focused fusion",
+    "undo": "Undo the last fusion",
+    "panel": "Switch panel: Fusions, Support, Battle",
+    "terrain": "Change terrain (Shift: backwards)"
+  },
+  "card": {
+    "play": "HAND: play the card. Other zones: open its sheet",
+    "info": "Open the card sheet",
+    "move": "Move between HAND and the board",
+    "star": "Choose guardian star",
+    "duplicate": "Duplicate",
+    "terrain": "Use the terrain card",
+    "reveal": "Reveal a face-down card",
+    "remove": "Remove from the board"
+  },
+  "star": {
+    "pick": "Choose the star with that number",
+    "move": "Move between stars, Enter to choose",
+    "clear": "Clear the choice",
+    "later": "Decide later"
+  },
+  "detail": {
+    "add": "Add this card to HAND, FIELD, MAGIC & TRAP, ENEMY"
+  },
+  "picker": {
+    "move": "Move through the list",
+    "pick": "Choose card"
+  }
+}

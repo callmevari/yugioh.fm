@@ -1,0 +1,10 @@
+{
+  "title": "Mecánicas",
+  "intro": "Reglas propias de Forbidden Memories (PS1), tomadas de las tablas y el código del juego. No son las del juego de cartas físico.",
+  "nav": {
+    "label": "Mecánicas",
+    "stars": "Estrellas guardianas",
+    "terrain": "Terrenos",
+    "magic": "Equips y magias"
+  }
+}

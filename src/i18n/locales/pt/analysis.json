@@ -1,0 +1,23 @@
+{
+  "verdict": {
+    "none": "Sem efeito",
+    "bothMoreYou": "Ambos · mais você",
+    "bothMoreEnemy": "Ambos · mais o inimigo",
+    "both": "Favorece ambos",
+    "helpsYouHurtsEnemy": "Favorece você e prejudica o inimigo",
+    "helpsYou": "Favorece você",
+    "helpsEnemyHurtsYou": "Favorece o inimigo e prejudica você",
+    "helpsEnemy": "Favorece o inimigo",
+    "hurtsBoth": "Prejudica ambos",
+    "hurtsYou": "Prejudica você",
+    "hurtsEnemy": "Prejudica o inimigo",
+    "even": "Efeito equilibrado"
+  },
+  "edge": {
+    "plus": "{star}: +500 contra {list}",
+    "minus": "{star}: −500 contra {list}",
+    "vs": "{name} ({star})",
+    "vsUnsure": "{name} ({star}, se usar essa estrela)"
+  },
+  "faceDown": "carta virada para baixo"
+}

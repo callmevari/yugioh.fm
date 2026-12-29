@@ -1,0 +1,47 @@
+{
+  "title": "Possible fusions",
+  "best": "Best:",
+  "onTerrain": "on {terrain}",
+  "sort": {
+    "label": "Sort by",
+    "atkTitle": "Highest ATK first",
+    "defTitle": "Highest DEF first"
+  },
+  "source": {
+    "label": "Source",
+    "all": "All · {count}"
+  },
+  "chains": {
+    "label": "Chains",
+    "title": "Includes chain fusions: the result fuses with the next card from the hand (up to 5 cards from the hand)"
+  },
+  "unique": {
+    "label": "One result per card",
+    "title": "Shows only the best way to reach each result"
+  },
+  "target": {
+    "pickTitle": "Choose target card",
+    "pickHint": "what you want to get",
+    "change": "Change target",
+    "find": "◎ Find target"
+  },
+  "played": "Fusion played: materials removed, result on the board.",
+  "undo": "Undo",
+  "empty": {
+    "boardTitle": "Your board is empty",
+    "boardBody": "Add cards to HAND or FIELD to discover every possible fusion.",
+    "noneTitle": "No fusions",
+    "source": {
+      "all": "Try adding more cards: fusions show up here instantly.",
+      "hand": "No fusion using only cards from the hand.",
+      "mixed": "No card in the hand fuses with a monster on the field."
+    }
+  },
+  "showMore": "Show more ({count})",
+  "chain": "Chain ×{count}",
+  "fuse": "Fuse",
+  "fuseTitle": "Plays this fusion: removes the materials and puts the result on your FIELD",
+  "result": "Result",
+  "terrainTitle": "Active terrain modifier when it enters the field",
+  "steps": "Steps:"
+}

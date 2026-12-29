@@ -1,0 +1,14 @@
+{
+  "showMore": "Mostrar más ({n})",
+  "searchPlaceholder": "Buscar por nombre, #número o password…",
+  "sortBy": "Ordenar por",
+  "yes": "Sí",
+  "no": "No",
+  "cardOf": "Carta de {type}",
+  "starEdge": {
+    "riskSure": "Desventaja de estrella · {detail}",
+    "riskMaybe": "Posible desventaja de estrella · {detail}",
+    "edgeSure": "Ventaja de estrella · {detail}",
+    "edgeMaybe": "Posible ventaja de estrella · {detail}"
+  }
+}

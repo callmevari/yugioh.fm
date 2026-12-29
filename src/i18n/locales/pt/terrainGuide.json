@@ -1,0 +1,34 @@
+{
+  "notify": {
+    "set": "Terreno do tabuleiro: {name}",
+    "normal": "Terreno do tabuleiro: normal"
+  },
+  "active": "Ativo no tabuleiro",
+  "simulate": "Simular",
+  "noType": "Nenhum tipo",
+  "fieldCard": "Carta de campo: {name}",
+  "table": {
+    "title": "Tabela completa: tipo × terreno",
+    "hint": "Toque em um terreno para simulá-lo no tabuleiro. Reptile é o único tipo que nenhum terreno modifica.",
+    "type": "Tipo"
+  },
+  "notes": {
+    "shared": {
+      "title": "Um terreno para os dois",
+      "text": "O campo tem um único terreno e ele vale para ambos os jogadores: jogar uma carta de campo também pode fortalecer os monstros do rival."
+    },
+    "perType": {
+      "title": "±500 por tipo",
+      "text": "Só importa o tipo do monstro, não o atributo. O modificador é aplicado a ATK e DEF enquanto o terreno durar e é removido quando ele muda."
+    },
+    "replace": {
+      "title": "Substitui, não soma",
+      "text": "Uma nova carta de campo substitui o terreno anterior. O modificador se acumula com equips e com a estrela guardiã."
+    }
+  },
+  "footer": {
+    "before": "Para ver o efeito nas suas cartas e nas do rival, adicione-as ao ",
+    "link": "tabuleiro",
+    "after": "."
+  }
+}

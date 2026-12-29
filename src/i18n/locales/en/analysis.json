@@ -1,0 +1,23 @@
+{
+  "verdict": {
+    "none": "No effect",
+    "bothMoreYou": "Both · you more",
+    "bothMoreEnemy": "Both · enemy more",
+    "both": "Helps both",
+    "helpsYouHurtsEnemy": "Helps you and hurts them",
+    "helpsYou": "Helps you",
+    "helpsEnemyHurtsYou": "Helps them and hurts you",
+    "helpsEnemy": "Helps the enemy",
+    "hurtsBoth": "Hurts both",
+    "hurtsYou": "Hurts you",
+    "hurtsEnemy": "Hurts the enemy",
+    "even": "Even effect"
+  },
+  "edge": {
+    "plus": "{star}: +500 against {list}",
+    "minus": "{star}: −500 against {list}",
+    "vs": "{name} ({star})",
+    "vsUnsure": "{name} ({star}, if it uses that star)"
+  },
+  "faceDown": "face-down card"
+}

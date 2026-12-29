@@ -1,0 +1,36 @@
+{
+  "empty": {
+    "title": "Falta un lado del duelo",
+    "body": "Cargá al menos un monstruo en tu FIELD y uno en el ENEMY FIELD para comparar ATK, DEF y estrellas guardianas."
+  },
+  "hint": "La estrella con ventaja suma 500 a la comparación del combate. Ver ciclos completos.",
+  "intro": "Indicá la estrella de cada monstruo (chip sobre la carta). Con las dos elegidas se calcula el resultado; si falta alguna, la grilla muestra todas las combinaciones.",
+  "vsAtk": "vs su ATK",
+  "vsDef": "vs su DEF",
+  "bonus": {
+    "you": "+500 para vos",
+    "rival": "+500 para el rival",
+    "none": "sin bonus"
+  },
+  "outcome": {
+    "atkVsAtk": "ATK vs ATK",
+    "win": "Ganás",
+    "lose": "Perdés",
+    "tie": "Empate",
+    "attackDef": "Atacás su DEF",
+    "destroy": "Lo destruís",
+    "blocked": "No pasa",
+    "noEffect": "Sin efecto",
+    "attacksDef": "Ataca tu DEF",
+    "hold": "Resistís",
+    "destroyed": "Te destruye"
+  },
+  "pickStarOf": "Elegir estrella de {name}",
+  "grid": "Tu estrella ↓ · la suya →",
+  "best": "Mejor",
+  "hidden": {
+    "name": "Carta boca abajo",
+    "pick": "Elegir su estrella",
+    "note": "ATK y DEF desconocidos: solo se puede comparar la estrella guardiana."
+  }
+}

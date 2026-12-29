@@ -1,0 +1,43 @@
+{
+  "stars": {
+    "title": "Guardian stars",
+    "hint": "You pick one of the two when summoning. The star with the advantage adds 500 in battle. See the full cycles.",
+    "beats": "Beats {star}",
+    "loses": "Loses to {star}",
+    "vsEnemy": "Against the ENEMY FIELD — your star versus each of theirs:"
+  },
+  "terrain": {
+    "title": "Terrains",
+    "hint": "The terrain adds or subtracts 500 ATK and DEF depending on the monster's type. See the full table.",
+    "none": "No terrain modifies {type} monsters.",
+    "tally": "You ▲{up} ▼{down} · Opponent ▲{enemyUp} ▼{enemyDown}",
+    "remove": "Remove from board",
+    "simulate": "Simulate on board"
+  },
+  "rituals": {
+    "title": "Rituals",
+    "summonedWith": "Summoned with {card}.",
+    "sacrificeFor": "Tribute for {ritual} → {result}."
+  },
+  "effect": {
+    "title": "Effect · {category}",
+    "hint": "Actual Forbidden Memories effects, taken from the game's code. See all support cards."
+  },
+  "onBoard": "On your board",
+  "equip": {
+    "empty": "Add monsters to HAND or FIELD to see which ones can use this equip.",
+    "notCompatible": "Not compatible",
+    "compatTitle": "Compatibility · {n} of {total} monsters",
+    "perCard": "Compatibility is card by card: check the Equips tab for the exact list."
+  },
+  "sacrifices": {
+    "title": "Tributes",
+    "onField": "on your FIELD",
+    "missing": "missing from FIELD",
+    "summons": "Summons {card}."
+  },
+  "hits": {
+    "empty": "Fill in the ENEMY FIELD on the board to see which monsters it affects."
+  },
+  "allSupport": "See all support cards"
+}

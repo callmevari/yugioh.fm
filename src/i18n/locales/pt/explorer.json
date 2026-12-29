@@ -1,0 +1,19 @@
+{
+  "title": "Cartas",
+  "subtitle": "As {count} cartas do jogo, com as mais poderosas primeiro.",
+  "results": "{n} resultados",
+  "searchAria": "Buscar cartas",
+  "category": "Categoria",
+  "allCards": "Todas as cartas",
+  "monsters": "Monstros",
+  "monsterType": "Tipo de monstro",
+  "anyType": "Qualquer tipo",
+  "star": "Estrela guardiã",
+  "anyStar": "Qualquer estrela",
+  "sortName": "Nome",
+  "descending": "Decrescente",
+  "ascending": "Crescente",
+  "clear": "Limpar filtros",
+  "emptyTitle": "Sem resultados",
+  "emptyBody": "Nenhuma carta corresponde à busca e aos filtros atuais."
+}

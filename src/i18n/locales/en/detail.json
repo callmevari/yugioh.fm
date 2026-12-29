@@ -1,0 +1,30 @@
+{
+  "close": "Close",
+  "closeTitle": "Close (esc)",
+  "facts": {
+    "type": "Type",
+    "attribute": "Attribute",
+    "level": "Level",
+    "password": "Password",
+    "cost": "Starchip cost",
+    "notBuyable": "Not for sale"
+  },
+  "setTarget": "Set as target",
+  "targetSet": "Target: {name}",
+  "section": "Section",
+  "tabs": {
+    "recipes": "Made from · {n}",
+    "partners": "Fuses with · {n}",
+    "equips": "Equips · {n}",
+    "compatible": "Compatible · {n}",
+    "incompatible": "Not compatible · {n}"
+  },
+  "compatibility": "Compatibility",
+  "canUse": "✓ Can use it",
+  "cannotUse": "× Cannot",
+  "empty": {
+    "recipes": "No fusion produces this card.",
+    "partners": "This card is not part of any fusion.",
+    "equips": "No compatible equips."
+  }
+}

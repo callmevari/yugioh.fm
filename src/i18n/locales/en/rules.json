@@ -1,0 +1,26 @@
+{
+  "category": {
+    "equip": "Equip",
+    "terrain": "Terrain",
+    "heal": "LP recovery",
+    "damage": "Direct damage",
+    "destroy": "Destruction",
+    "weaken": "Weaken and restore",
+    "control": "Control",
+    "trap": "Traps",
+    "ritual": "Rituals"
+  },
+  "terrain": {
+    "1": "Woodland",
+    "2": "Barren land",
+    "3": "Mountains",
+    "4": "Meadow",
+    "5": "Sea",
+    "6": "Darkness"
+  },
+  "verb": {
+    "destroy": "Destroys",
+    "stopAttack": "Stops the attack of",
+    "minus": "−{n} to"
+  }
+}

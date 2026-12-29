@@ -1,0 +1,26 @@
+{
+  "category": {
+    "equip": "Equipamento",
+    "terrain": "Terreno",
+    "heal": "Recuperação de LP",
+    "damage": "Dano direto",
+    "destroy": "Destruição",
+    "weaken": "Enfraquecer e restaurar",
+    "control": "Controle",
+    "trap": "Armadilhas",
+    "ritual": "Rituais"
+  },
+  "terrain": {
+    "1": "Floresta",
+    "2": "Terra árida",
+    "3": "Montanha",
+    "4": "Pradaria · Meadow",
+    "5": "Mar",
+    "6": "Escuridão · Darkness"
+  },
+  "verb": {
+    "destroy": "Destrói",
+    "stopAttack": "Barra o ataque de",
+    "minus": "−{n} em"
+  }
+}

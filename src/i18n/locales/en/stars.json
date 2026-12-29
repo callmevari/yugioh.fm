@@ -1,0 +1,32 @@
+{
+  "cycleOf": "Cycle of {n}",
+  "beats": "Beats",
+  "losesTo": "Loses to",
+  "neutralWith": "Neutral against the other {n}",
+  "monstersHave": "{count} monsters have it",
+  "hint": "Tap any star in the cycles: the green arrow shows which star it beats and the orange one which star beats it.",
+  "matchup": {
+    "title": "Try a matchup",
+    "mine": "Your star",
+    "rival": "Opponent's star",
+    "vs": "vs",
+    "win": "Your advantage: +500 in battle",
+    "lose": "Opponent's advantage: −500 for you",
+    "same": "Same star: no bonus",
+    "neutral": "Neutral: no bonus"
+  },
+  "notes": {
+    "cycles": {
+      "title": "Two cycles that never cross",
+      "text": "Six stars form one cycle (Mars → Jupiter → Saturn → Uranus → Pluto → Neptune → Mars) and four form another (Mercury → Sun → Moon → Venus → Mercury). Each one beats the next. There is never a bonus between different cycles."
+    },
+    "bonus": {
+      "title": "500 points in battle",
+      "text": "Only the immediate neighbour in the cycle counts: +500 if your star beats the opponent's, −500 if it loses, 0 in any other case. The adjustment applies to the value your monster compares in battle (ATK, or DEF if it is defending)."
+    },
+    "two": {
+      "title": "Two stars per monster",
+      "text": "Every monster has two stars and you choose one when you summon it; it stays fixed for as long as the monster is on the field. The bonus stacks with the terrain bonus and with equips."
+    }
+  }
+}

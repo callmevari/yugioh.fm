@@ -1,0 +1,28 @@
+{
+  "yes": "Yes",
+  "no": "No",
+  "empty": {
+    "title": "No support cards",
+    "body": "Add equips, magics, traps or rituals to your hand or to the MAGIC & TRAP row and you'll see here which monsters on your board can use them and who they affect."
+  },
+  "equip": {
+    "addMonsters": "Add monsters to FIELD or HAND to see which ones can equip it.",
+    "compatible": "Compatible with {ok} of {total} of your monsters",
+    "none": "None of your monsters can use it"
+  },
+  "terrain": {
+    "badge": "Terrain",
+    "counts": "You ▲{myUp} ▼{myDown} · Opponent ▲{enemyUp} ▼{enemyDown}",
+    "remove": "Remove from board",
+    "simulate": "Simulate on board"
+  },
+  "ritual": {
+    "ready": "Ready: all three tributes are on your FIELD",
+    "progress": "Tributes on your FIELD: {count} of 3"
+  },
+  "hits": {
+    "loadEnemy": "Fill in the ENEMY FIELD to see which monsters it affects.",
+    "struck": "{verb} {count} of {total} on the board",
+    "none": "It affects no monster on the board"
+  }
+}

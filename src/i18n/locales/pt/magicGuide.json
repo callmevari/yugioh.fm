@@ -1,0 +1,23 @@
+{
+  "search": {
+    "placeholder": "Buscar entre as 101 cartas de suporte…",
+    "label": "Buscar cartas de suporte"
+  },
+  "categories": "Categorias",
+  "empty": {
+    "title": "Sem resultados",
+    "text": "Nenhuma carta de suporte corresponde à busca."
+  },
+  "equipDetail": "+{bonus} · {count} monstros",
+  "intro": {
+    "equip": "São jogadas sobre um monstro seu e somam ATK e DEF de forma permanente. Cada equip só serve para uma lista fixa de monstros; em um incompatível ela é perdida.",
+    "terrain": "Mudam o terreno para os dois jogadores. Cada terreno fortalece alguns tipos e enfraquece outros.",
+    "destroy": "Eliminam monstros do campo de acordo com o tipo ou o ATK.",
+    "weaken": "Reduzem o ATK e DEF dos monstros do rival, ou anulam essas reduções.",
+    "control": "Mudam posições, revelam cartas ou param os ataques do rival.",
+    "heal": "Aumentam seus pontos de vida.",
+    "damage": "Reduzem diretamente os pontos de vida do rival.",
+    "trap": "São colocadas viradas para baixo e se ativam sozinhas com a ação do rival.",
+    "ritual": "Sacrificam três monstros específicos do seu campo para invocar um monstro que não se consegue de outra forma."
+  }
+}

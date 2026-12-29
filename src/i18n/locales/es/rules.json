@@ -1,0 +1,26 @@
+{
+  "category": {
+    "equip": "Equipamiento",
+    "terrain": "Terreno",
+    "heal": "Recuperación de LP",
+    "damage": "Daño directo",
+    "destroy": "Destrucción",
+    "weaken": "Debilitar y restaurar",
+    "control": "Control",
+    "trap": "Trampas",
+    "ritual": "Rituales"
+  },
+  "terrain": {
+    "1": "Bosque",
+    "2": "Yermo",
+    "3": "Montaña",
+    "4": "Pradera · Meadow",
+    "5": "Mar",
+    "6": "Oscuridad · Darkness"
+  },
+  "verb": {
+    "destroy": "Destruye",
+    "stopAttack": "Frena el ataque de",
+    "minus": "−{n} a"
+  }
+}

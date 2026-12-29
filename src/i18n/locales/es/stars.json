@@ -1,0 +1,32 @@
+{
+  "cycleOf": "Ciclo de {n}",
+  "beats": "Vence a",
+  "losesTo": "Pierde con",
+  "neutralWith": "Neutral con las otras {n}",
+  "monstersHave": "{count} monstruos la tienen",
+  "hint": "Tocá cualquier estrella de los ciclos: la flecha verde marca a quién vence y la naranja quién la vence.",
+  "matchup": {
+    "title": "Probar un enfrentamiento",
+    "mine": "Tu estrella",
+    "rival": "Estrella rival",
+    "vs": "vs",
+    "win": "Ventaja tuya: +500 en el combate",
+    "lose": "Ventaja del rival: −500 para vos",
+    "same": "Misma estrella: sin bonus",
+    "neutral": "Neutral: sin bonus"
+  },
+  "notes": {
+    "cycles": {
+      "title": "Dos ciclos que no se cruzan",
+      "text": "Seis estrellas forman un ciclo (Mars → Jupiter → Saturn → Uranus → Pluto → Neptune → Mars) y cuatro forman otro (Mercury → Sun → Moon → Venus → Mercury). Cada una vence a la siguiente. Entre ciclos distintos nunca hay bonus."
+    },
+    "bonus": {
+      "title": "500 puntos en el combate",
+      "text": "Solo cuenta el vecino inmediato del ciclo: +500 si tu estrella vence a la del rival, −500 si pierde, 0 en cualquier otro caso. El ajuste se aplica al valor que tu monstruo compara en la batalla (ATK, o DEF si defiende)."
+    },
+    "two": {
+      "title": "Dos estrellas por monstruo",
+      "text": "Cada monstruo trae dos estrellas y elegís una al invocarlo; queda fija mientras siga en el campo. El bonus se acumula con el del terreno y con los equips."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "yes": "Sí",
+  "no": "No",
+  "empty": {
+    "title": "Sin cartas de apoyo",
+    "body": "Agregá equips, magias, trampas o rituales a tu mano o a la fila MAGIC & TRAP y acá vas a ver qué monstruos de tu tablero pueden usarlos y a quién afectan."
+  },
+  "equip": {
+    "addMonsters": "Agregá monstruos a FIELD o HAND para ver cuáles pueden equiparlo.",
+    "compatible": "Compatible con {ok} de {total} de tus monstruos",
+    "none": "Ninguno de tus monstruos puede usarlo"
+  },
+  "terrain": {
+    "badge": "Terreno",
+    "counts": "Vos ▲{myUp} ▼{myDown} · Rival ▲{enemyUp} ▼{enemyDown}",
+    "remove": "Quitar del tablero",
+    "simulate": "Simular en tablero"
+  },
+  "ritual": {
+    "ready": "Listo: los tres sacrificios están en tu FIELD",
+    "progress": "Sacrificios en tu FIELD: {count} de 3"
+  },
+  "hits": {
+    "loadEnemy": "Cargá el ENEMY FIELD para ver a qué monstruos afecta.",
+    "struck": "{verb} {count} de {total} en el tablero",
+    "none": "No afecta a ningún monstruo del tablero"
+  }
+}

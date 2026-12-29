@@ -1,0 +1,34 @@
+{
+  "notify": {
+    "set": "Board terrain: {name}",
+    "normal": "Board terrain: normal"
+  },
+  "active": "Active on board",
+  "simulate": "Simulate",
+  "noType": "No type",
+  "fieldCard": "Field card: {name}",
+  "table": {
+    "title": "Full table: type × terrain",
+    "hint": "Tap a terrain to simulate it on the board. Reptile is the only type that no terrain modifies.",
+    "type": "Type"
+  },
+  "notes": {
+    "shared": {
+      "title": "One terrain for both players",
+      "text": "The field has a single terrain and it applies to both players: playing a field card can also power up the opponent's monsters."
+    },
+    "perType": {
+      "title": "±500 per type",
+      "text": "Only the monster's type matters, not its attribute. The modifier applies to ATK and DEF while the terrain lasts and is removed when it changes."
+    },
+    "replace": {
+      "title": "It replaces, it doesn't stack",
+      "text": "A new field card replaces the previous terrain. The modifier stacks with equips and with the guardian star."
+    }
+  },
+  "footer": {
+    "before": "To see the effect on your cards and the opponent's, add them to the ",
+    "link": "board",
+    "after": "."
+  }
+}
